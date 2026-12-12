@@ -1,0 +1,366 @@
+const app = document.querySelector("#app");
+const statuses = {
+  PENDING_REVIEW: "待审核",
+  PENDING_ASSIGNMENT: "待派单",
+  ASSIGNED: "待接单",
+  IN_PROGRESS: "维修中",
+  PENDING_CONFIRMATION: "待确认",
+  COMPLETED: "已完成",
+  REJECTED: "已驳回",
+};
+const roles = {
+  USER: "报修用户",
+  MANAGER: "后勤调度",
+  WORKER: "维修人员",
+  ADMIN: "系统管理员",
+};
+const actions = {
+  CREATE: "提交报修",
+  APPROVE: "审核通过",
+  REJECT: "审核驳回",
+  ASSIGN: "派单",
+  ACCEPT: "接单",
+  COMPLETE: "维修完成",
+  CONFIRM: "确认完成",
+  REWORK: "申请返修",
+  EVALUATE: "用户评价",
+};
+let token = "",
+  me = null,
+  selected = null,
+  page = 1,
+  filter = "",
+  rows = [];
+const esc = (s) =>
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const date = (s) =>
+  s ? new Date(s).toLocaleString("zh-CN", { hour12: false }) : "—";
+function toast(message) {
+  const t = document.querySelector("#toast");
+  t.textContent = message;
+  t.classList.add("show");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => t.classList.remove("show"), 4200);
+}
+async function api(path, method = "GET", body) {
+  const options = { method, credentials: "same-origin", headers: {} };
+  if (method !== "GET") {
+    options.headers["X-CSRF-Token"] = token;
+    if (body instanceof FormData) options.body = body;
+    else if (body !== undefined) {
+      options.headers["Content-Type"] = "application/json";
+      options.body = JSON.stringify(body);
+    }
+  }
+  const res = await fetch("/api/v1" + path, options);
+  const text = await res.text();
+  let data;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    throw new Error("服务返回异常，请稍后重试");
+  }
+  if (!res.ok) {
+    if (res.status === 401 && location.pathname === "/workspace") {
+      location.href = "/login/user";
+    }
+    throw new Error(data?.message || "请求失败");
+  }
+  return data;
+}
+function safe(handler) {
+  return async (e) => {
+    e?.preventDefault();
+    const b = e?.submitter;
+    if (b) b.disabled = true;
+    try {
+      await handler(e);
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      if (b) b.disabled = false;
+    }
+  };
+}
+function home() {
+  app.innerHTML = `<section class="hero"><div><div class="eyebrow">A BETTER CAMPUS, TOGETHER</div><h1>校园的小问题，<br>一起<em>好好解决。</em></h1><p>从一盏不亮的灯，到一处漏水的龙头。让每一次报修有回应，让每一项维修有进展。</p><div class="actions"><a class="button" href="/login/user">我要报修 &nbsp; ↗</a><a class="button secondary" href="/login/logistics">后勤人员登录</a></div><p class="hint">手机提交 · 进度可查 · 结果可追溯</p></div><div class="scene" aria-label="校园楼宇示意图"><div class="label">OUR CAMPUS / 我们共同维护</div><div class="campus"><div class="building"><div class="windows"></div></div><div class="building"><div class="windows"></div></div><div class="building"><div class="windows"></div></div></div><div class="floating"><i class="dot"></i><div><b>每一份反馈，都在让校园变得更好。</b><br><span class="muted">从报修到完成，全流程协同服务</span></div></div></div></section><div class="section-head"><h2>把复杂留给系统，把方便留给你。</h2><span class="eyebrow">HOW IT WORKS</span></div><section class="cards"><article class="card"><span class="num">01 / 发现问题</span><h3>随手报修，清楚表达</h3><p>选择楼栋和故障类型，上传现场照片，快速提交维修需求。</p></article><article class="card"><span class="num">02 / 协同处理</span><h3>有序派单，就近服务</h3><p>优先保障截止时间，时间允许时就近安排，匹配专业维修人员。</p></article><article class="card"><span class="num">03 / 确认结果</span><h3>进度透明，放心交付</h3><p>查看维修记录，确认问题解决，留下你的使用评价。</p></article></section>`;
+}
+function login() {
+  const portal = location.pathname.endsWith("/logistics")
+    ? "logistics"
+    : "user";
+  const staff = portal === "logistics";
+  app.innerHTML = `<div class="login-layout"><div class="login-copy"><div class="eyebrow">${staff ? "CAMPUS OPERATIONS" : "YOUR CAMPUS, YOUR CARE"}</div><h1>${staff ? "让每一张工单，<br>都有妥善的安排。" : "发现问题，<br>剩下的交给我们。"}</h1><p class="muted">${staff ? "面向后勤管理人员、维修人员与系统管理员。使用后勤账号进入对应工作台。" : "面向校园师生。登录后提交设施报修，随时了解处理进度。"}</p><a class="hint" href="/login/${staff ? "user" : "logistics"}">${staff ? "我是报修用户" : "我是后勤人员"} → 切换入口</a></div><form id="login-form" class="login-card"><div class="eyebrow">WELCOME BACK</div><h2>${staff ? "后勤登录" : "报修用户登录"}</h2><p class="hint">请使用管理员提供的账号登录</p><label for="username">账号</label><input id="username" name="username" autocomplete="username" required maxlength="60"><label for="password">密码</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="100"><button class="full">登录工作台 →</button><p class="hint">为保护报修信息，请勿与他人共享账号。</p></form></div>`;
+  document.querySelector("#login-form").onsubmit = safe(async (e) => {
+    const f = new FormData(e.target);
+    await api("/auth/" + portal + "/sessions", "POST", Object.fromEntries(f));
+    location.href = "/workspace";
+  });
+}
+async function workspace() {
+  me = await api("/auth/session");
+  const manager = ["ADMIN", "MANAGER"].includes(me.role);
+  app.innerHTML = `<div class="workspace-top"><div><div class="eyebrow">SERVICE WORKSPACE / ${roles[me.role]}</div><h1>${esc(me.name)}，你好。</h1><span class="muted">${me.role === "USER" ? "每一个问题，都值得被认真对待。" : "从待办到完成，让校园服务有条不紊。"}</span></div><div class="actions" style="margin-top:0">${me.role === "USER" ? '<button id="new-order">＋ 提交报修</button>' : ""}${manager ? '<button id="plan" class="secondary">查看派单顺序</button>' : ""}<button id="logout" class="secondary small">退出登录</button></div></div><div id="stats" class="stats"></div><div class="work-grid"><div><div class="toolbar"><select id="status" aria-label="筛选工单状态"><option value="">全部状态</option>${Object.entries(
+    statuses,
+  )
+    .map(([k, v]) => `<option value="${k}">${v}</option>`)
+    .join(
+      "",
+    )}</select><button id="refresh" class="secondary small">刷新</button><span class="hint">按紧急程度与截止时间排列</span></div><div id="orders" class="orders"></div><div class="pager"><button id="prev" class="secondary small">上一页</button><span id="page"></span><button id="next" class="secondary small">下一页</button></div></div><aside id="detail" class="detail"><div class="empty">选择一条工单，查看处理详情。</div></aside></div><dialog id="modal"></dialog>`;
+  if (me.role === "ADMIN") {
+    const b = document.createElement("button");
+    b.textContent = "创建账号";
+    b.className = "secondary";
+    b.onclick = createAccount;
+    document.querySelector(".workspace-top .actions").prepend(b);
+  }
+  document.querySelector("#logout").onclick = safe(async () => {
+    await api("/auth/session", "DELETE");
+    location.href = "/";
+  });
+  document.querySelector("#new-order")?.addEventListener("click", newOrder);
+  document.querySelector("#plan")?.addEventListener("click", safe(showPlan));
+  document.querySelector("#refresh").onclick = safe(loadOrders);
+  document.querySelector("#status").onchange = safe(async (e) => {
+    filter = e.target.value;
+    page = 1;
+    await loadOrders();
+  });
+  document.querySelector("#prev").onclick = safe(async () => {
+    if (page > 1) {
+      page--;
+      await loadOrders();
+    }
+  });
+  document.querySelector("#next").onclick = safe(async () => {
+    if (rows.length === 30) {
+      page++;
+      await loadOrders();
+    }
+  });
+  await loadOrders();
+}
+async function loadOrders() {
+  rows = await api(
+    `/work-orders?page=${page}&size=30&status=${encodeURIComponent(filter)}`,
+  );
+  document.querySelector("#page").textContent = "第 " + page + " 页";
+  document.querySelector("#prev").disabled = page === 1;
+  document.querySelector("#next").disabled = rows.length < 30;
+  document.querySelector("#orders").innerHTML = rows.length
+    ? rows
+        .map(
+          (w) =>
+            `<article class="order ${selected === w.id ? "active" : ""}" data-id="${w.id}" tabindex="0" role="button"><div class="order-meta"><span>REPAIR / #${String(w.id).padStart(4, "0")}</span><span class="badge ${w.emergency ? "danger" : ""}">${w.emergency ? "紧急 · " : ""}${statuses[w.status] || esc(w.status)}</span></div><h3>${esc(w.title)}</h3><div class="order-meta"><span>${w.building} 号楼 · ${esc(w.category)} · ${esc(w.owner_name)}</span><span>截止 ${date(w.deadline_at)}</span></div></article>`,
+        )
+        .join("")
+    : '<div class="empty">当前没有工单。<br><span class="hint">新的报修与处理进展会显示在这里。</span></div>';
+  document.querySelectorAll("[data-id]").forEach((el) => {
+    el.onclick = safe(() => detail(Number(el.dataset.id)));
+    el.onkeydown = (e) => {
+      if (e.key === "Enter") el.click();
+    };
+  });
+  if (["MANAGER", "ADMIN"].includes(me.role)) {
+    const stats = await api("/statistics");
+    document.querySelector("#stats").innerHTML = stats
+      .map(
+        (s) =>
+          `<div class="stat">${statuses[s.status]}<strong>${s.total}</strong></div>`,
+      )
+      .join("");
+  }
+  if (selected) await detail(selected);
+}
+function modal(html) {
+  const m = document.querySelector("#modal");
+  m.innerHTML =
+    html +
+    '<div class="actions"><button id="close-modal" class="secondary small">关闭</button></div>';
+  document.querySelector("#close-modal").onclick = () => m.close();
+  m.showModal();
+  return m;
+}
+function newOrder() {
+  const m = modal(
+    `<div class="eyebrow">NEW REPAIR</div><h2>提交设施报修</h2><form id="create"><label>故障标题</label><input name="title" maxlength="100" required placeholder="例如：走廊照明灯不亮"><div class="inline"><div><label>故障分类</label><select name="category"><option>电气</option><option>水务</option></select></div><div><label>所在楼栋</label><input name="building" type="number" min="1" max="20" value="1" required></div></div><label>详细描述（可填写楼层、房间号）</label><textarea name="description" required maxlength="2000"></textarea><label>现场图片（可选，PNG/JPEG，最大 5MB）</label><input name="photo" type="file" accept="image/png,image/jpeg"><p class="hint">如涉及漏电、火情等紧急危险，请同时联系学校应急值班人员。</p><button class="full">提交报修</button></form>`,
+  );
+  document.querySelector("#create").onsubmit = safe(async (e) => {
+    const f = new FormData(e.target);
+    const photo = f.get("photo");
+    const result = await api("/work-orders", "POST", {
+      title: f.get("title"),
+      description: f.get("description"),
+      category: f.get("category"),
+      building: Number(f.get("building")),
+    });
+    selected = result.id;
+    if (photo?.size) {
+      try {
+        const data = new FormData();
+        data.append("file", photo);
+        await api(`/work-orders/${result.id}/attachments`, "POST", data);
+      } catch (err) {
+        toast("工单已创建，图片上传失败：" + err.message);
+        m.close();
+        await loadOrders();
+        return;
+      }
+    }
+    m.close();
+    toast("报修已提交");
+    await loadOrders();
+  });
+}
+async function detail(id) {
+  selected = id;
+  const w = await api("/work-orders/" + id);
+  document
+    .querySelectorAll("[data-id]")
+    .forEach((el) =>
+      el.classList.toggle("active", Number(el.dataset.id) === id),
+    );
+  const manager = ["ADMIN", "MANAGER"].includes(me.role);
+  let controls = "";
+  if (manager && w.status === "PENDING_REVIEW") {
+    controls = `<form id="review"><h3>审核与时限设置</h3><label>完成截止时间</label><input name="deadline" type="datetime-local" required value="${localTime(new Date(Date.now() + 24 * 3600e3))}"><label>预计维修时长（分钟）</label><input name="minutes" type="number" min="1" max="480" value="30" required><label><input name="emergency" type="checkbox"> 安全紧急故障（同时人工协调）</label><label>审核说明</label><textarea name="note" maxlength="2000" required>信息完整，安排维修。</textarea><div class="actions"><button name="approve" value="yes">审核通过</button><button name="approve" value="no" class="secondary">驳回</button></div></form>`;
+  }
+  if (manager && w.status === "PENDING_ASSIGNMENT") {
+    controls =
+      '<h3>选择维修人员</h3><div id="suggestions">正在计算时间余量…</div>';
+  }
+  if (me.role === "WORKER" && w.status === "ASSIGNED")
+    controls = '<button id="accept">接单并开始维修</button>';
+  if (me.role === "WORKER" && w.status === "IN_PROGRESS")
+    controls =
+      '<form id="complete"><h3>提交维修结果</h3><textarea name="note" required maxlength="2000" placeholder="记录原因与处理方式"></textarea><button class="full">维修完成，提交确认</button></form>';
+  if (me.role === "USER" && w.status === "PENDING_CONFIRMATION")
+    controls =
+      '<form id="confirm"><h3>维修结果确认</h3><textarea name="note" required maxlength="2000" placeholder="请描述实际结果"></textarea><div class="actions"><button name="resolved" value="yes">问题已解决</button><button name="resolved" value="no" class="secondary">申请返修</button></div></form>';
+  if (
+    me.role === "USER" &&
+    w.status === "COMPLETED" &&
+    !w.events.some((e) => e.action === "EVALUATE")
+  )
+    controls =
+      '<form id="evaluate"><h3>服务评价</h3><select name="rating"><option value="5">5 星 · 非常满意</option><option value="4">4 星 · 满意</option><option value="3">3 星 · 一般</option><option value="2">2 星 · 待改进</option><option value="1">1 星 · 不满意</option></select><textarea name="note" required maxlength="1000" placeholder="说说你的感受"></textarea><button class="full">提交评价</button></form>';
+  document.querySelector("#detail").innerHTML =
+    `<div class="order-meta"><span>工单 #${id}</span><span class="badge">${statuses[w.status]}</span></div><h2>${esc(w.title)}</h2><p class="description">${esc(w.description)}</p><dl><dt>设施位置</dt><dd>${w.building} 号楼 / ${esc(w.category)}</dd><dt>完成截止</dt><dd>${date(w.deadline_at)}${w.status === "PENDING_REVIEW" ? "（待审核）" : ""}</dd><dt>预计维修</dt><dd>${w.duration_minutes} 分钟</dd><dt>提交时间</dt><dd>${date(w.created_at)}</dd></dl>${w.emergency ? '<div class="notice error">安全紧急工单，请后勤同步人工协调。</div>' : ""}<div class="photos">${w.attachments.map((a) => `<a href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener"><img alt="工单现场图片" src="/api/v1/attachments/${a.id}"></a>`).join("")}</div>${["USER", "WORKER"].includes(me.role) ? '<form id="photo-form"><label>补充现场 / 维修图片</label><input name="file" type="file" required accept="image/png,image/jpeg"><button class="secondary small" style="margin-top:8px">上传图片</button></form>' : ""}${controls ? "<section>" + controls + "</section>" : ""}<section><h3>处理时间线</h3>${w.events.map((e) => `<div class="event"><b>${actions[e.action] || esc(e.action)} · ${esc(e.actor_name)}</b><p>${esc(e.note)}</p><time>${date(e.created_at)}</time></div>`).join("")}</section>`;
+  const submit = (selector, action, body) => {
+    const form = document.querySelector(selector);
+    if (form)
+      form.onsubmit = safe(async (e) => {
+        await api(
+          `/work-orders/${id}/${action}`,
+          "POST",
+          body(new FormData(e.target), e.submitter),
+        );
+        toast("操作成功");
+        await loadOrders();
+      });
+  };
+  submit("#review", "reviews", (f, b) => ({
+    approved: b.value === "yes",
+    deadlineAt: new Date(f.get("deadline")).toISOString(),
+    durationMinutes: Number(f.get("minutes")),
+    emergency: f.get("emergency") === "on",
+    note: f.get("note"),
+  }));
+  submit("#complete", "repair-records", (f) => ({ note: f.get("note") }));
+  submit("#confirm", "confirmations", (f, b) => ({
+    resolved: b.value === "yes",
+    note: f.get("note"),
+  }));
+  submit("#evaluate", "evaluations", (f) => ({
+    rating: Number(f.get("rating")),
+    note: f.get("note"),
+  }));
+  document.querySelector("#accept")?.addEventListener(
+    "click",
+    safe(async () => {
+      await api(`/work-orders/${id}/acceptances`, "POST");
+      await loadOrders();
+    }),
+  );
+  const pf = document.querySelector("#photo-form");
+  if (pf)
+    pf.onsubmit = safe(async (e) => {
+      await api(
+        `/work-orders/${id}/attachments`,
+        "POST",
+        new FormData(e.target),
+      );
+      toast("图片已上传");
+      await detail(id);
+    });
+  if (manager && w.status === "PENDING_ASSIGNMENT") {
+    const list = await api(`/work-orders/${id}/assignment-suggestions`);
+    document.querySelector("#suggestions").innerHTML = list.length
+      ? list
+          .map(
+            (s) =>
+              `<div class="notice ${s.safe ? "" : "error"}"><b>${esc(s.name)}</b><br>预计完成 ${date(s.finish)}<br>路程 ${s.travelMinutes} 分钟 · 时间余量 ${s.slackMinutes} 分钟<br>${esc(s.reason)}<br><button class="small" data-worker="${s.workerId}" ${s.safe ? "" : "disabled"} style="margin-top:10px">${s.safe ? "确认派单" : "余量不足，请人工协调"}</button></div>`,
+          )
+          .join("")
+      : '<div class="notice error">没有技能符合的人员，请后勤协调。</div>';
+    document.querySelectorAll("[data-worker]").forEach(
+      (b) =>
+        (b.onclick = safe(async () => {
+          b.disabled = true;
+          try {
+            await api(`/work-orders/${id}/assignments`, "POST", {
+              workerId: Number(b.dataset.worker),
+            });
+            toast("派单成功");
+            await loadOrders();
+          } finally {
+            b.disabled = false;
+          }
+        })),
+    );
+  }
+}
+function localTime(d) {
+  return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+async function showPlan() {
+  const plans = await api("/dispatch-plan");
+  modal(
+    '<div class="eyebrow">EDF + NEARBY</div><h2>待派单建议顺序</h2><p class="hint">按技能分组，截止时间优先；全部任务有缓冲时尝试就近调整。当前仅提供建议，按建议顺序逐条确认派单。</p>' +
+      plans
+        .map(
+          (p) =>
+            `<h3>${esc(p.name)}</h3>${p.sequence.length ? '<ol class="plan-list">' + p.sequence.map((s) => `<li>工单 #${s.id} · 预计完成 ${date(s.finish)}<br>路程 ${s.travelMinutes} 分钟 / 余量 ${s.slackMinutes} 分钟 ${s.slackMinutes < 10 ? "⚠ 需要后勤协调" : ""}</li>`).join("") + "</ol>" : '<p class="hint">暂无匹配的待派工单。</p>'}`,
+        )
+        .join(""),
+  );
+}
+try {
+  token = (await api("/auth/csrf")).token;
+  if (location.pathname === "/workspace") await workspace();
+  else if (location.pathname.startsWith("/login/")) login();
+  else home();
+} catch (err) {
+  app.innerHTML =
+    '<div class="empty">服务暂时不可用，请检查后端及数据库后刷新页面。</div>';
+  toast(err.message);
+}
+
+function createAccount() {
+  const m = modal(
+    `<div class="eyebrow">ACCOUNT MANAGEMENT</div><h2>创建账号</h2><form id="account-form"><label>账号（3～60 位字母、数字、下划线或连字符）</label><input name="username" pattern="[a-zA-Z0-9_-]{3,60}" required><label>姓名</label><input name="name" maxlength="80" required><label>初始密码（12～72 字符）</label><input name="password" type="password" minlength="12" maxlength="72" required autocomplete="new-password"><label>角色</label><select name="role"><option value="USER">报修用户</option><option value="WORKER">维修人员</option><option value="MANAGER">后勤调度</option><option value="ADMIN">管理员</option></select><label>维修技能（仅维修人员生效）</label><select name="skill"><option>电气</option><option>水务</option></select><label>初始位置楼栋</label><input name="building" type="number" min="1" max="20" value="1" required><button class="full">创建账号</button></form>`,
+  );
+  document.querySelector("#account-form").onsubmit = safe(async (e) => {
+    const body = Object.fromEntries(new FormData(e.target));
+    body.building = Number(body.building);
+    await api("/accounts", "POST", body);
+    m.close();
+    toast("账号已创建，请安全地告知使用者");
+  });
+}

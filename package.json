@@ -1,0 +1,14 @@
+{
+  "name": "web-course-final",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional browser smoke test tools; not required to build or run the Java application",
+  "scripts": {
+    "test:browser": "node tests/browser-smoke.cjs",
+    "format:view": "prettier --write backend/src/main/resources/static/* tests/*.cjs"
+  },
+  "devDependencies": {
+    "prettier": "3.7.4",
+    "puppeteer": "25.19.0"
+  }
+}
