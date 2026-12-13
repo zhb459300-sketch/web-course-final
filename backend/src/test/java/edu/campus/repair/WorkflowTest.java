@@ -40,7 +40,7 @@ class WorkflowTest {
 
   @Test
   void fullWorkflowAndDuplicateProtection() {
-    long id = m.create(user, "灯不亮", "一楼走廊照明故障", "电气", 1);
+    long id = m.create(user, "灯不亮", "一楼走廊照明故障", "电气", 1, "101");
     m.review(id, manager, true, Instant.now().plusSeconds(86400), 20, false, "确认");
     m.assign(id, manager, RepairManage.number(worker, "id"));
     assertThrows(Exception.class, () -> m.assign(id, manager, RepairManage.number(worker, "id")));
@@ -58,7 +58,7 @@ class WorkflowTest {
 
   @Test
   void rolesAndDataOwnershipAreEnforced() {
-    long id = m.create(user, "漏水", "水龙头滴水", "水务", 2);
+    long id = m.create(user, "漏水", "水龙头滴水", "水务", 2, "101");
     assertThrows(
         Exception.class,
         () -> m.review(id, user, true, Instant.now().plusSeconds(86400), 20, false, "越权"));
@@ -70,7 +70,7 @@ class WorkflowTest {
 
   @Test
   void unsafeDeadlineCannotBeAssigned() {
-    long id = m.create(user, "紧急灯具", "照明故障", "电气", 2);
+    long id = m.create(user, "紧急灯具", "照明故障", "电气", 2, "101");
     m.review(id, manager, true, Instant.now().plusSeconds(60), 30, false, "紧迫");
     assertThrows(Exception.class, () -> m.assign(id, manager, RepairManage.number(worker, "id")));
   }

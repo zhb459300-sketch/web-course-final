@@ -13,6 +13,26 @@ public class RepairDao {
     this.db = db;
   }
 
+  /** Non-destructive upgrade for v0.1 databases; old orders have unknown rooms. */
+  public void ensureRoomColumn() {
+    db.execute(
+        (org.springframework.jdbc.core.ConnectionCallback<Void>)
+            c -> {
+              boolean found = false;
+              try (var columns =
+                  c.getMetaData().getColumns(c.getCatalog(), null, "work_orders", null)) {
+                while (columns.next())
+                  if ("room".equalsIgnoreCase(columns.getString("COLUMN_NAME"))) found = true;
+              }
+              if (!found)
+                try (var statement = c.createStatement()) {
+                  statement.executeUpdate(
+                      "ALTER TABLE work_orders ADD COLUMN room VARCHAR(3) NULL");
+                }
+              return null;
+            });
+  }
+
   private List<Map<String, Object>> query(String sql, Object... args) {
     return db.queryForList(sql, args);
   }
@@ -86,8 +106,8 @@ public class RepairDao {
   public long insertOrder(Object... args) {
     return insert(
         "INSERT INTO"
-            + " work_orders(owner_id,title,description,category,building,status,deadline_at,duration_minutes)"
-            + " VALUES(?,?,?,?,?,'PENDING_REVIEW',?,30)",
+            + " work_orders(owner_id,title,description,category,building,room,status,deadline_at,duration_minutes)"
+            + " VALUES(?,?,?,?,?,?,'PENDING_REVIEW',?,30)",
         args);
   }
 
@@ -107,7 +127,7 @@ public class RepairDao {
   }
 
   public List<Map<String, Object>> findWorkersBySkill(Object... args) {
-    return query("SELECT * FROM accounts WHERE role='WORKER' AND skill=?", args);
+    return query("SELECT * FROM accounts WHERE role='WORKER' AND (skill=? OR skill='综合')", args);
   }
 
   public List<Map<String, Object>> listWorkers(Object... args) {
@@ -116,7 +136,8 @@ public class RepairDao {
 
   public List<Map<String, Object>> pendingBySkill(Object... args) {
     return query(
-        "SELECT * FROM work_orders WHERE status='PENDING_ASSIGNMENT' AND category=?", args);
+        "SELECT * FROM work_orders WHERE status='PENDING_ASSIGNMENT' AND (category=? OR ?='综合')",
+        args);
   }
 
   public List<Map<String, Object>> committedQueue(Object... args) {

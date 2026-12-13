@@ -8,6 +8,16 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class SchedulingManageTest {
+  @Test
+  void gridDistances() {
+    assertEquals(0, new SchedulingManage().travel(1, 1));
+    assertEquals(5, new SchedulingManage().travel(1, 6));
+    assertEquals(20, new SchedulingManage().travel(1, 5));
+    assertEquals(30, new SchedulingManage().travel(1, 15));
+    assertEquals(25, new SchedulingManage().travel(5, 6));
+    assertThrows(IllegalArgumentException.class, () -> new SchedulingManage().travel(16, 1));
+  }
+
   final SchedulingManage s = new SchedulingManage();
   final Instant now = Instant.parse("2026-12-12T01:00:00Z");
 

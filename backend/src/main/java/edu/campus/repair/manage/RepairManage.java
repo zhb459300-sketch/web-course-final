@@ -49,6 +49,7 @@ public class RepairManage {
 
   @PostConstruct
   public void seed() {
+    dao.ensureRoomColumn();
     if (!seed) return;
     if (demoPassword.length() < 12)
       throw new IllegalStateException("DEMO_PASSWORD must contain at least 12 characters");
@@ -57,6 +58,7 @@ public class RepairManage {
           {"student", "演示报修用户", "USER", "", "1"},
           {"logistics", "后勤调度员", "MANAGER", "", "1"},
           {"electrician", "电气维修员", "WORKER", "电气", "1"},
+          {"general", "综合维修员", "WORKER", "综合", "8"},
           {"plumber", "水务维修员", "WORKER", "水务", "2"},
           {"admin", "系统管理员", "ADMIN", "", "1"}
         }) {
@@ -91,7 +93,7 @@ public class RepairManage {
       int building) {
     role(actor, "ADMIN");
     if (!Set.of("USER", "MANAGER", "WORKER", "ADMIN").contains(role)
-        || ("WORKER".equals(role) && !Set.of("电气", "水务").contains(skill)))
+        || ("WORKER".equals(role) && !Set.of("电气", "水务", "综合").contains(skill)))
       throw fail(HttpStatus.BAD_REQUEST, "角色或维修技能无效");
     if (dao.findAccountIdByUsername(username) != null) throw fail(HttpStatus.CONFLICT, "账号已存在");
     return dao.insertAccount(username, passwords.encode(password), name, role, skill, building);
@@ -143,8 +145,15 @@ public class RepairManage {
 
   @Transactional
   public long create(
-      Map<String, Object> actor, String title, String description, String category, int building) {
+      Map<String, Object> actor,
+      String title,
+      String description,
+      String category,
+      int building,
+      String room) {
     role(actor, "USER");
+    if (building < 1 || building > 15 || room == null || !room.matches("[1-4]0[1-5]"))
+      throw fail(HttpStatus.BAD_REQUEST, "楼栋或房间无效");
     if (!Set.of("电气", "水务").contains(category)) throw fail(HttpStatus.BAD_REQUEST, "故障分类无效");
     long id =
         dao.insertOrder(
@@ -153,6 +162,7 @@ public class RepairManage {
             description,
             category,
             building,
+            room,
             Timestamp.from(Instant.now().plusSeconds(24 * 3600)));
     event(id, actor, "CREATE", "提交报修；截止时间待后勤审核确认");
     return id;
@@ -245,7 +255,7 @@ public class RepairManage {
     role(actor, "MANAGER", "ADMIN");
     List<Map<String, Object>> out = new ArrayList<>();
     for (var worker : dao.listWorkers()) {
-      var pending = dao.pendingBySkill(worker.get("skill"));
+      var pending = dao.pendingBySkill(worker.get("skill"), worker.get("skill"));
       var active = dao.committedQueue(worker.get("id"));
       Instant start = Instant.now();
       int loc = ((Number) worker.get("building")).intValue();
@@ -280,7 +290,7 @@ public class RepairManage {
       throw fail(HttpStatus.BAD_REQUEST, "维修人员无效");
     var w = raw(id, true);
     expect(w, "PENDING_ASSIGNMENT");
-    if (!worker.get("skill").equals(w.get("category")))
+    if (!"综合".equals(worker.get("skill")) && !worker.get("skill").equals(w.get("category")))
       throw fail(HttpStatus.BAD_REQUEST, "维修技能不匹配");
     var advice = suggestion(w, worker);
     if (!Boolean.TRUE.equals(advice.get("safe")))

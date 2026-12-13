@@ -12,7 +12,9 @@ public class SchedulingManage {
   public record Step(long id, Instant finish, long slackMinutes, int travelMinutes) {}
 
   public int travel(int a, int b) {
-    return a == b ? 0 : 15;
+    if (a < 1 || a > 15 || b < 1 || b > 15)
+      throw new IllegalArgumentException("Building must be 1..15");
+    return (Math.abs((a - 1) / 5 - (b - 1) / 5) + Math.abs((a - 1) % 5 - (b - 1) % 5)) * 5;
   }
 
   public List<Step> simulate(List<Job> jobs, Instant available, int location) {

@@ -37,7 +37,8 @@ public class RepairController {
       @NotBlank @Size(max = 100) String title,
       @NotBlank @Size(max = 2000) String description,
       @NotBlank String category,
-      @Min(1) @Max(20) int building) {}
+      @Min(1) @Max(15) int building,
+      @Pattern(regexp = "[1-4]0[1-5]") @NotBlank String room) {}
 
   public record Review(
       boolean approved,
@@ -60,7 +61,7 @@ public class RepairController {
       @NotBlank @Size(max = 80) String name,
       @NotBlank String role,
       @NotNull @Size(max = 30) String skill,
-      @Min(1) @Max(20) int building) {}
+      @Min(1) @Max(15) int building) {}
 
   private Map<String, Object> actor(HttpServletRequest request) {
     var session = request.getSession(false);
@@ -141,7 +142,8 @@ public class RepairController {
   public Object create(@Valid @RequestBody NewOrder b, HttpServletRequest r) {
     csrf(r);
     return Map.of(
-        "id", manage.create(actor(r), b.title(), b.description(), b.category(), b.building()));
+        "id",
+        manage.create(actor(r), b.title(), b.description(), b.category(), b.building(), b.room()));
   }
 
   @GetMapping("/work-orders/{id}")
