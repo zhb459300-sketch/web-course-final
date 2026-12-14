@@ -52,7 +52,7 @@ public class RepairController {
       @NotBlank @Size(max = 2000) String description,
       @NotBlank String category,
       @Min(1) @Max(15) int building,
-      @Pattern(regexp = "[1-4]0[1-5]") @NotBlank String room) {}
+      @Pattern(regexp = "[1-4]0[0-5]") @NotBlank String room) {}
 
   public record Review(
       boolean approved,

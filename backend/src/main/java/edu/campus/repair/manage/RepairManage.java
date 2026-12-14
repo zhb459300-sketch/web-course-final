@@ -182,7 +182,7 @@ public class RepairManage {
       int building,
       String room) {
     role(actor, "USER");
-    if (building < 1 || building > 15 || room == null || !room.matches("[1-4]0[1-5]"))
+    if (building < 1 || building > 15 || room == null || !room.matches("[1-4]0[0-5]"))
       throw fail(HttpStatus.BAD_REQUEST, "楼栋或房间无效");
     if (!Set.of("电气", "水务").contains(category)) throw fail(HttpStatus.BAD_REQUEST, "故障分类无效");
     long id =

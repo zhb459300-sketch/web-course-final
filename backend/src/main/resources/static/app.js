@@ -143,7 +143,9 @@ async function workspace() {
     await api("/auth/session", "DELETE");
     location.href = "/";
   });
-  document.querySelector("#new-order")?.addEventListener("click", newOrder);
+  document
+    .querySelector("#new-order")
+    ?.addEventListener("click", () => campusPicker());
   document.querySelector("#plan")?.addEventListener("click", safe(showPlan));
   document.querySelector("#refresh").onclick = safe(loadOrders);
   document.querySelector("#status").onchange = safe(async (e) => {
@@ -164,6 +166,20 @@ async function workspace() {
     }
   });
   await loadOrders();
+  if (me.role === "USER") {
+    const map = document.createElement("section");
+    map.id = "campus-picker";
+    document.querySelector(".work-grid").before(map);
+    const mine = document.createElement("button");
+    mine.textContent = "我的报修";
+    mine.className = "secondary small";
+    mine.onclick = () => {
+      document.querySelector("#campus-picker").hidden = true;
+      document.querySelector(".work-grid").hidden = false;
+    };
+    document.querySelector(".workspace-top .actions").prepend(mine);
+    campusPicker();
+  }
 }
 async function loadOrders() {
   rows = await api(
@@ -206,10 +222,54 @@ function modal(html) {
   m.showModal();
   return m;
 }
-function newOrder() {
+function locationLabel(room) {
+  return room?.endsWith("00") ? `${room[0]} 层楼道` : `${room || "未记录"} 室`;
+}
+function campusPicker(building) {
+  const panel = document.querySelector("#campus-picker");
+  panel.hidden = false;
+  document.querySelector(".work-grid").hidden = true;
+  if (!building) {
+    panel.innerHTML =
+      '<div class="section-head"><div><div class="eyebrow">SELECT A BUILDING</div><h2>选择报修楼栋</h2><p class="hint">先找到所在楼栋，再选择房间或楼道。</p></div></div><div class="campus-grid">' +
+      Array.from(
+        { length: 15 },
+        (_, i) =>
+          `<button class="building-tile" data-building="${i + 1}"><span class="eyebrow">BUILDING ${String(i + 1).padStart(2, "0")}</span><strong>${i + 1} 号楼</strong><span>4 层 · 20 间房</span></button>`,
+      ).join("") +
+      "</div>";
+    panel
+      .querySelectorAll("[data-building]")
+      .forEach(
+        (b) => (b.onclick = () => campusPicker(Number(b.dataset.building))),
+      );
+  } else {
+    panel.innerHTML =
+      `<div class="section-head"><div><div class="eyebrow">SELECT A LOCATION</div><h2>${building} 号楼 · 选择报修位置</h2></div><button id="back-buildings" class="secondary small">← 返回楼栋</button></div>` +
+      Array.from(
+        { length: 4 },
+        (_, f) =>
+          `<section class="card floor-card"><h3>${f + 1} 层</h3><div class="room-grid">${Array.from({ length: 5 }, (_, r) => `<button class="secondary" data-room="${f + 1}0${r + 1}">${f + 1}0${r + 1} 室</button>`).join("")}<button data-room="${f + 1}00">${f + 1} 层楼道</button></div></section>`,
+      ).join("");
+    panel.querySelector("#back-buildings").onclick = () => campusPicker();
+    panel
+      .querySelectorAll("[data-room]")
+      .forEach((b) => (b.onclick = () => newOrder(building, b.dataset.room)));
+  }
+}
+function newOrder(building, room) {
   const m = modal(
     `<div class="eyebrow">NEW REPAIR</div><h2>提交设施报修</h2><form id="create"><label>故障标题</label><input name="title" maxlength="100" required placeholder="例如：走廊照明灯不亮"><div class="inline"><div><label>故障分类</label><select name="category"><option>电气</option><option>水务</option></select></div><div><label>所在楼栋</label><input name="building" type="number" min="1" max="15" value="1" required></div></div><label>房间（首位为楼层）</label><select name="room">${Array.from({ length: 4 }, (_, f) => Array.from({ length: 5 }, (_, r) => `<option>${f + 1}0${r + 1}</option>`).join("")).join("")}</select><label>详细描述</label><textarea name="description" required maxlength="2000"></textarea><label>现场图片（可选，PNG/JPEG，最大 5MB）</label><input name="photo" type="file" accept="image/png,image/jpeg"><p class="hint">如涉及漏电、火情等紧急危险，请同时联系学校应急值班人员。</p><button class="full">提交报修</button></form>`,
   );
+  const buildingInput = document.querySelector("#create [name=building]");
+  buildingInput.value = building;
+  buildingInput.type = "hidden";
+  buildingInput.parentElement.querySelector("label").textContent =
+    `报修位置：${building} 号楼`;
+  const roomInput = document.querySelector("#create [name=room]");
+  roomInput.innerHTML = `<option value="${esc(room)}">${locationLabel(room)}</option>`;
+  roomInput.setAttribute("aria-label", "已选择的报修位置");
+  document.querySelector("#create h3")?.remove();
   document.querySelector("#create").onsubmit = safe(async (e) => {
     const f = new FormData(e.target);
     const photo = f.get("photo");
@@ -221,6 +281,8 @@ function newOrder() {
       room: f.get("room"),
     });
     selected = result.id;
+    document.querySelector("#campus-picker").hidden = true;
+    document.querySelector(".work-grid").hidden = false;
     if (photo?.size) {
       try {
         const data = new FormData();
@@ -265,7 +327,7 @@ async function detail(id) {
     controls =
       '<form id="evaluate"><h3>服务评价</h3><select name="rating"><option value="5">5 星 · 非常满意</option><option value="4">4 星 · 满意</option><option value="3">3 星 · 一般</option><option value="2">2 星 · 待改进</option><option value="1">1 星 · 不满意</option></select><textarea name="note" required maxlength="1000" placeholder="说说你的感受"></textarea><button class="full">提交评价</button></form>';
   document.querySelector("#detail").innerHTML =
-    `<div class="order-meta"><span>工单 #${id}</span><span class="badge">${statuses[w.status]}</span></div><h2>${esc(w.title)}</h2><p class="description">${esc(w.description)}</p><dl><dt>设施位置</dt><dd>${w.building} 号楼 · ${esc(w.room)} 室 / ${esc(w.category)}</dd><dt>完成截止</dt><dd>${date(w.deadline_at)}${w.status === "PENDING_REVIEW" ? "（待审核）" : ""}</dd><dt>预计维修</dt><dd>${w.duration_minutes} 分钟</dd><dt>提交时间</dt><dd>${date(w.created_at)}</dd></dl>${w.emergency ? '<div class="notice error">安全紧急工单，请后勤同步人工协调。</div>' : ""}<div class="photos">${w.attachments.map((a) => `<a href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener"><img alt="工单现场图片" src="/api/v1/attachments/${a.id}"></a>`).join("")}</div>${["USER", "WORKER"].includes(me.role) ? '<form id="photo-form"><label>补充现场 / 维修图片</label><input name="file" type="file" required accept="image/png,image/jpeg"><button class="secondary small" style="margin-top:8px">上传图片</button></form>' : ""}${controls ? "<section>" + controls + "</section>" : ""}<section><h3>处理时间线</h3>${w.events.map((e) => `<div class="event"><b>${actions[e.action] || esc(e.action)} · ${esc(e.actor_name)}</b><p>${esc(e.note)}</p><time>${date(e.created_at)}</time></div>`).join("")}</section>`;
+    `<div class="order-meta"><span>工单 #${id}</span><span class="badge">${statuses[w.status]}</span></div><h2>${esc(w.title)}</h2><p class="description">${esc(w.description)}</p><dl><dt>设施位置</dt><dd>${w.building} 号楼 · ${locationLabel(w.room)} / ${esc(w.category)}</dd><dt>完成截止</dt><dd>${date(w.deadline_at)}${w.status === "PENDING_REVIEW" ? "（待审核）" : ""}</dd><dt>预计维修</dt><dd>${w.duration_minutes} 分钟</dd><dt>提交时间</dt><dd>${date(w.created_at)}</dd></dl>${w.emergency ? '<div class="notice error">安全紧急工单，请后勤同步人工协调。</div>' : ""}<div class="photos">${w.attachments.map((a) => `<a href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener"><img alt="工单现场图片" src="/api/v1/attachments/${a.id}"></a>`).join("")}</div>${["USER", "WORKER"].includes(me.role) ? '<form id="photo-form"><label>补充现场 / 维修图片</label><input name="file" type="file" required accept="image/png,image/jpeg"><button class="secondary small" style="margin-top:8px">上传图片</button></form>' : ""}${controls ? "<section>" + controls + "</section>" : ""}<section><h3>处理时间线</h3>${w.events.map((e) => `<div class="event"><b>${actions[e.action] || esc(e.action)} · ${esc(e.actor_name)}</b><p>${esc(e.note)}</p><time>${date(e.created_at)}</time></div>`).join("")}</section>`;
   const submit = (selector, action, body) => {
     const form = document.querySelector(selector);
     if (form)

@@ -55,6 +55,8 @@ const path = require("node:path");
     ]);
     await page.waitForSelector("#new-order");
     await page.click("#new-order");
+    await page.click('[data-building="1"]');
+    await page.click('[data-room="101"]');
     await page.type("#create [name=title]", "教学楼走廊照明故障");
     await page.type(
       "#create [name=description]",

@@ -27,6 +27,14 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 class WorkflowTest {
   @Test
+  void corridorLocationValidation() {
+    long id = m.create(user, "楼道灯", "三层楼道照明故障", "电气", 15, "300");
+    assertEquals("300", m.detail(id, user).get("room"));
+    assertThrows(Exception.class, () -> m.create(user, "错误位置", "测试", "电气", 1, "500"));
+    assertThrows(Exception.class, () -> m.create(user, "错误房间", "测试", "电气", 1, "106"));
+  }
+
+  @Test
   void credentialsValidationAndLogin() {
     var admin = m.login("admin", "Test-Only-Password-2026", "logistics");
     String username = "account_test";
