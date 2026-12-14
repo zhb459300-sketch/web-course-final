@@ -1,7 +1,7 @@
 const app = document.querySelector("#app");
 const statuses = {
   PENDING_REVIEW: "待审核",
-  PENDING_ASSIGNMENT: "待派单",
+  PENDING_ASSIGNMENT: "待领取",
   ASSIGNED: "待接单",
   IN_PROGRESS: "维修中",
   PENDING_CONFIRMATION: "待确认",
@@ -90,12 +90,19 @@ function safe(handler) {
 }
 function home() {
   setTimeout(() => {
-    const section=document.createElement('section');
-    section.className='card';
-    section.style.marginTop='24px';
-    section.innerHTML='<h2>实验校园地图 · 15 栋楼</h2><p class="hint">3 行 × 5 列，上下左右相连；相邻楼栋等距，暂设通行 5 分钟。每栋 4 层，每层 5 间房。</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">'+Array.from({length:15},(_,i)=>`<div class="notice" style="text-align:center;margin:0">${i+1} 号楼</div>`).join('')+'</div><p class="hint">房间：101～105、201～205、301～305、401～405</p>';
+    const section = document.createElement("section");
+    section.className = "card";
+    section.style.marginTop = "24px";
+    section.innerHTML =
+      '<h2>实验校园地图 · 15 栋楼</h2><p class="hint">3 行 × 5 列，上下左右相连；相邻楼栋等距，暂设通行 5 分钟。每栋 4 层，每层 5 间房。</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">' +
+      Array.from(
+        { length: 15 },
+        (_, i) =>
+          `<div class="notice" style="text-align:center;margin:0">${i + 1} 号楼</div>`,
+      ).join("") +
+      '</div><p class="hint">房间：101～105、201～205、301～305、401～405</p>';
     app.append(section);
-  },0);
+  }, 0);
   app.innerHTML = `<section class="hero"><div><div class="eyebrow">A BETTER CAMPUS, TOGETHER</div><h1>校园的小问题，<br>一起<em>好好解决。</em></h1><p>从一盏不亮的灯，到一处漏水的龙头。让每一次报修有回应，让每一项维修有进展。</p><div class="actions"><a class="button" href="/login/user">我要报修 &nbsp; ↗</a><a class="button secondary" href="/login/logistics">后勤人员登录</a></div><p class="hint">手机提交 · 进度可查 · 结果可追溯</p></div><div class="scene" aria-label="校园楼宇示意图"><div class="label">OUR CAMPUS / 我们共同维护</div><div class="campus"><div class="building"><div class="windows"></div></div><div class="building"><div class="windows"></div></div><div class="building"><div class="windows"></div></div></div><div class="floating"><i class="dot"></i><div><b>每一份反馈，都在让校园变得更好。</b><br><span class="muted">从报修到完成，全流程协同服务</span></div></div></div></section><div class="section-head"><h2>把复杂留给系统，把方便留给你。</h2><span class="eyebrow">HOW IT WORKS</span></div><section class="cards"><article class="card"><span class="num">01 / 发现问题</span><h3>随手报修，清楚表达</h3><p>选择楼栋和故障类型，上传现场照片，快速提交维修需求。</p></article><article class="card"><span class="num">02 / 协同处理</span><h3>有序派单，就近服务</h3><p>优先保障截止时间，时间允许时就近安排，匹配专业维修人员。</p></article><article class="card"><span class="num">03 / 确认结果</span><h3>进度透明，放心交付</h3><p>查看维修记录，确认问题解决，留下你的使用评价。</p></article></section>`;
 }
 function login() {
@@ -113,7 +120,7 @@ function login() {
 async function workspace() {
   me = await api("/auth/session");
   const manager = ["ADMIN", "MANAGER"].includes(me.role);
-  app.innerHTML = `<div class="workspace-top"><div><div class="eyebrow">SERVICE WORKSPACE / ${roles[me.role]}</div><h1>${esc(me.name)}，你好。</h1><span class="muted">${me.role === "USER" ? "每一个问题，都值得被认真对待。" : "从待办到完成，让校园服务有条不紊。"}</span></div><div class="actions" style="margin-top:0">${me.role === "USER" ? '<button id="new-order">＋ 提交报修</button>' : ""}${manager ? '<button id="plan" class="secondary">查看派单顺序</button>' : ""}<button id="logout" class="secondary small">退出登录</button></div></div><div id="stats" class="stats"></div><div class="work-grid"><div><div class="toolbar"><select id="status" aria-label="筛选工单状态"><option value="">全部状态</option>${Object.entries(
+  app.innerHTML = `<div class="workspace-top"><div><div class="eyebrow">SERVICE WORKSPACE / ${roles[me.role]}</div><h1>${esc(me.name)}，你好。</h1><span class="muted">${me.role === "USER" ? "每一个问题，都值得被认真对待。" : "从待办到完成，让校园服务有条不紊。"}</span></div><div class="actions" style="margin-top:0">${me.role === "USER" ? '<button id="new-order">＋ 提交报修</button>' : ""}${manager || me.role === "WORKER" ? '<button id="plan" class="secondary">查看推荐工单</button>' : ""}<button id="logout" class="secondary small">退出登录</button></div></div><div id="stats" class="stats"></div><div class="work-grid"><div><div class="toolbar"><select id="status" aria-label="筛选工单状态"><option value="">全部状态</option>${Object.entries(
     statuses,
   )
     .map(([k, v]) => `<option value="${k}">${v}</option>`)
@@ -196,7 +203,7 @@ function modal(html) {
 }
 function newOrder() {
   const m = modal(
-    `<div class="eyebrow">NEW REPAIR</div><h2>提交设施报修</h2><form id="create"><label>故障标题</label><input name="title" maxlength="100" required placeholder="例如：走廊照明灯不亮"><div class="inline"><div><label>故障分类</label><select name="category"><option>电气</option><option>水务</option></select></div><div><label>所在楼栋</label><input name="building" type="number" min="1" max="15" value="1" required></div></div><label>房间（首位为楼层）</label><select name="room">${Array.from({length:4},(_,f)=>Array.from({length:5},(_,r)=>`<option>${f+1}0${r+1}</option>`).join("")).join("")}</select><label>详细描述</label><textarea name="description" required maxlength="2000"></textarea><label>现场图片（可选，PNG/JPEG，最大 5MB）</label><input name="photo" type="file" accept="image/png,image/jpeg"><p class="hint">如涉及漏电、火情等紧急危险，请同时联系学校应急值班人员。</p><button class="full">提交报修</button></form>`,
+    `<div class="eyebrow">NEW REPAIR</div><h2>提交设施报修</h2><form id="create"><label>故障标题</label><input name="title" maxlength="100" required placeholder="例如：走廊照明灯不亮"><div class="inline"><div><label>故障分类</label><select name="category"><option>电气</option><option>水务</option></select></div><div><label>所在楼栋</label><input name="building" type="number" min="1" max="15" value="1" required></div></div><label>房间（首位为楼层）</label><select name="room">${Array.from({ length: 4 }, (_, f) => Array.from({ length: 5 }, (_, r) => `<option>${f + 1}0${r + 1}</option>`).join("")).join("")}</select><label>详细描述</label><textarea name="description" required maxlength="2000"></textarea><label>现场图片（可选，PNG/JPEG，最大 5MB）</label><input name="photo" type="file" accept="image/png,image/jpeg"><p class="hint">如涉及漏电、火情等紧急危险，请同时联系学校应急值班人员。</p><button class="full">提交报修</button></form>`,
   );
   document.querySelector("#create").onsubmit = safe(async (e) => {
     const f = new FormData(e.target);
@@ -239,12 +246,6 @@ async function detail(id) {
   if (manager && w.status === "PENDING_REVIEW") {
     controls = `<form id="review"><h3>审核与时限设置</h3><label>完成截止时间</label><input name="deadline" type="datetime-local" required value="${localTime(new Date(Date.now() + 24 * 3600e3))}"><label>预计维修时长（分钟）</label><input name="minutes" type="number" min="1" max="480" value="30" required><label><input name="emergency" type="checkbox"> 安全紧急故障（同时人工协调）</label><label>审核说明</label><textarea name="note" maxlength="2000" required>信息完整，安排维修。</textarea><div class="actions"><button name="approve" value="yes">审核通过</button><button name="approve" value="no" class="secondary">驳回</button></div></form>`;
   }
-  if (manager && w.status === "PENDING_ASSIGNMENT") {
-    controls =
-      '<h3>选择维修人员</h3><div id="suggestions">正在计算时间余量…</div>';
-  }
-  if (me.role === "WORKER" && w.status === "ASSIGNED")
-    controls = '<button id="accept">接单并开始维修</button>';
   if (me.role === "WORKER" && w.status === "IN_PROGRESS")
     controls =
       '<form id="complete"><h3>提交维修结果</h3><textarea name="note" required maxlength="2000" placeholder="记录原因与处理方式"></textarea><button class="full">维修完成，提交确认</button></form>';
@@ -307,32 +308,6 @@ async function detail(id) {
       toast("图片已上传");
       await detail(id);
     });
-  if (manager && w.status === "PENDING_ASSIGNMENT") {
-    const list = await api(`/work-orders/${id}/assignment-suggestions`);
-    document.querySelector("#suggestions").innerHTML = list.length
-      ? list
-          .map(
-            (s) =>
-              `<div class="notice ${s.safe ? "" : "error"}"><b>${esc(s.name)}</b><br>预计完成 ${date(s.finish)}<br>路程 ${s.travelMinutes} 分钟 · 时间余量 ${s.slackMinutes} 分钟<br>${esc(s.reason)}<br><button class="small" data-worker="${s.workerId}" ${s.safe ? "" : "disabled"} style="margin-top:10px">${s.safe ? "确认派单" : "余量不足，请人工协调"}</button></div>`,
-          )
-          .join("")
-      : '<div class="notice error">没有技能符合的人员，请后勤协调。</div>';
-    document.querySelectorAll("[data-worker]").forEach(
-      (b) =>
-        (b.onclick = safe(async () => {
-          b.disabled = true;
-          try {
-            await api(`/work-orders/${id}/assignments`, "POST", {
-              workerId: Number(b.dataset.worker),
-            });
-            toast("派单成功");
-            await loadOrders();
-          } finally {
-            b.disabled = false;
-          }
-        })),
-    );
-  }
 }
 function localTime(d) {
   return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -340,7 +315,7 @@ function localTime(d) {
 async function showPlan() {
   const plans = await api("/dispatch-plan");
   modal(
-    '<div class="eyebrow">EDF + NEARBY</div><h2>待派单建议顺序</h2><p class="hint">按技能分组，截止时间优先；全部任务有缓冲时尝试就近调整。当前仅提供建议，按建议顺序逐条确认派单。</p>' +
+    '<div class="eyebrow">EDF + NEARBY</div><h2>推荐接单顺序</h2><p class="hint">按技能分组，截止时间优先；全部任务有缓冲时尝试就近调整。仅提供优先顺序建议，维修人员可以在工单详情直接接单；超时风险不会阻止领取。</p>' +
       plans
         .map(
           (p) =>

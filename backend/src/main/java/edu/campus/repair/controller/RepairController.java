@@ -174,7 +174,8 @@ public class RepairController {
   public void assign(
       @PathVariable long id, @Valid @RequestBody Assignment b, HttpServletRequest r) {
     csrf(r);
-    manage.assign(id, actor(r), b.workerId());
+    RepairManage.role(actor(r), "MANAGER", "ADMIN");
+    throw RepairManage.fail(HttpStatus.CONFLICT, "现已改为维修人员自主接单，请查看推荐顺序");
   }
 
   @PostMapping("/work-orders/{id}/acceptances")

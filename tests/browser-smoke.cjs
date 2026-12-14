@@ -135,25 +135,11 @@ const path = require("node:path");
       ).status,
       201,
     );
-    const choices = await call(
-      staff,
-      `/work-orders/${id}/assignment-suggestions`,
-    );
-    assert.equal(choices.status, 200);
-    assert.ok(choices.data[0].safe);
-    const workerId = choices.data[0].workerId;
+    assert.equal((await call(staff, "/dispatch-plan")).status, 200);
     assert.equal(
       (
         await call(staff, `/work-orders/${id}/assignments`, "POST", {
-          workerId,
-        })
-      ).status,
-      201,
-    );
-    assert.equal(
-      (
-        await call(staff, `/work-orders/${id}/assignments`, "POST", {
-          workerId,
+          workerId: 3,
         })
       ).status,
       409,

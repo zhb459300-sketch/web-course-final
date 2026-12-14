@@ -215,7 +215,12 @@ public class RepairDao {
       args.add(ownerId);
     }
     if (assigneeId != null) {
-      sql += " AND assignee_id=?";
+      sql +=
+          " AND (assignee_id=? OR (status='PENDING_ASSIGNMENT' AND assignee_id IS NULL AND"
+              + " (category=(SELECT skill FROM accounts WHERE id=?) OR (SELECT skill FROM accounts"
+              + " WHERE id=?)='综合')))";
+      args.add(assigneeId);
+      args.add(assigneeId);
       args.add(assigneeId);
     }
     if (status != null && !status.isBlank()) {
@@ -226,5 +231,16 @@ public class RepairDao {
     args.add(size);
     args.add((page - 1) * size);
     return query(sql, args.toArray());
+  }
+
+  public int claimOrder(Object... args) {
+    return update(
+        "UPDATE work_orders SET assignee_id=?,status='IN_PROGRESS',updated_at=CURRENT_TIMESTAMP"
+            + " WHERE id=?",
+        args);
+  }
+
+  public int updateWorkerLocation(Object... args) {
+    return update("UPDATE accounts SET building=? WHERE id=?", args);
   }
 }

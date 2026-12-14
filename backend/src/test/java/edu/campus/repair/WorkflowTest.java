@@ -39,6 +39,22 @@ class WorkflowTest {
   }
 
   @Test
+  void directClaimAndRecommendation() {
+    long id = m.create(user, "自主接单", "测试推荐领取", "电气", 15, "405");
+    m.review(id, manager, true, Instant.now().plusSeconds(60), 30, false, "短时限仍可领取");
+    assertFalse(m.dispatchPlan(worker).isEmpty());
+    assertEquals("PENDING_ASSIGNMENT", m.detail(id, worker).get("status"));
+    m.accept(id, worker);
+    assertEquals("IN_PROGRESS", m.detail(id, worker).get("status"));
+    var general = m.login("general", "Test-Only-Password-2026", "logistics");
+    assertThrows(Exception.class, () -> m.accept(id, general));
+    m.complete(id, worker, "处理完成");
+    assertEquals(
+        15, ((Number) m.account(RepairManage.number(worker, "id")).get("building")).intValue());
+    m.confirm(id, user, true, "确认");
+  }
+
+  @Test
   void fullWorkflowAndDuplicateProtection() {
     long id = m.create(user, "灯不亮", "一楼走廊照明故障", "电气", 1, "101");
     m.review(id, manager, true, Instant.now().plusSeconds(86400), 20, false, "确认");

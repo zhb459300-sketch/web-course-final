@@ -116,7 +116,12 @@ public class RepairManage {
     String role = (String) actor.get("role");
     if (role.equals("USER") && number(order, "owner_id") != number(actor, "id"))
       throw fail(HttpStatus.FORBIDDEN, "无权查看此工单");
-    if (role.equals("WORKER") && !Objects.equals(order.get("assignee_id"), actor.get("id")))
+    if (role.equals("WORKER")
+        && !Objects.equals(order.get("assignee_id"), actor.get("id"))
+        && !("PENDING_ASSIGNMENT".equals(order.get("status"))
+            && order.get("assignee_id") == null
+            && ("综合".equals(actor.get("skill"))
+                || actor.get("skill").equals(order.get("category")))))
       throw fail(HttpStatus.FORBIDDEN, "无权查看此工单");
     return order;
   }
@@ -252,9 +257,11 @@ public class RepairManage {
   }
 
   public List<Map<String, Object>> dispatchPlan(Map<String, Object> actor) {
-    role(actor, "MANAGER", "ADMIN");
+    role(actor, "MANAGER", "ADMIN", "WORKER");
     List<Map<String, Object>> out = new ArrayList<>();
     for (var worker : dao.listWorkers()) {
+      if ("WORKER".equals(actor.get("role")) && number(worker, "id") != number(actor, "id"))
+        continue;
       var pending = dao.pendingBySkill(worker.get("skill"), worker.get("skill"));
       var active = dao.committedQueue(worker.get("id"));
       Instant start = Instant.now();
@@ -313,11 +320,16 @@ public class RepairManage {
     role(actor, "WORKER");
     dao.lockAccountId(actor.get("id"));
     var w = raw(id, true);
-    accessible(id, actor);
-    expect(w, "ASSIGNED");
+    if ("PENDING_ASSIGNMENT".equals(w.get("status")) && w.get("assignee_id") == null) {
+      if (!"综合".equals(actor.get("skill")) && !actor.get("skill").equals(w.get("category")))
+        throw fail(HttpStatus.FORBIDDEN, "维修技能不匹配");
+    } else {
+      accessible(id, actor);
+      expect(w, "ASSIGNED");
+    }
     if (dao.findActiveOrder(actor.get("id")) != null)
       throw fail(HttpStatus.CONFLICT, "请先完成当前正在维修的工单");
-    dao.updateOrderState3(id);
+    dao.claimOrder(actor.get("id"), id);
     event(id, actor, "ACCEPT", "维修人员接单");
   }
 
@@ -328,6 +340,7 @@ public class RepairManage {
     accessible(id, actor);
     expect(w, "IN_PROGRESS");
     dao.updateOrderState4(id);
+    dao.updateWorkerLocation(w.get("building"), actor.get("id"));
     event(id, actor, "COMPLETE", note);
   }
 
@@ -358,8 +371,11 @@ public class RepairManage {
   }
 
   public void attachment(long orderId, Map<String, Object> actor, String id, String type) {
-    accessible(orderId, actor);
+    var w = accessible(orderId, actor);
     role(actor, "USER", "WORKER");
+    if ("WORKER".equals(actor.get("role"))
+        && !Objects.equals(w.get("assignee_id"), actor.get("id")))
+      throw fail(HttpStatus.FORBIDDEN, "请先接单再上传维修图片");
     dao.insertAttachment(id, orderId, type);
   }
 
