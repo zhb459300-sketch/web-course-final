@@ -14,6 +14,31 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class RepairManage {
+  @Transactional
+  public void changeCredentials(
+      Map<String, Object> actor, String username, String currentPassword, String newPassword) {
+    var locked = dao.lockAccount(number(actor, "id"));
+    if (!passwords.matches(currentPassword, (String) locked.get("password_hash")))
+      throw fail(HttpStatus.BAD_REQUEST, "原密码不正确");
+    var duplicate = dao.findAccountIdByUsername(username);
+    if (duplicate != null && number(duplicate, "id") != number(actor, "id"))
+      throw fail(HttpStatus.CONFLICT, "该账号已被使用");
+    if (!newPassword.isEmpty()
+        && (newPassword.length() < 6
+            || newPassword.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72
+            || newPassword.isBlank())) throw fail(HttpStatus.BAD_REQUEST, "新密码须为至少6个字符且不超过72字节");
+    try {
+      dao.updateCredentials(
+          number(actor, "id"),
+          username,
+          newPassword.isEmpty()
+              ? (String) locked.get("password_hash")
+              : passwords.encode(newPassword));
+    } catch (org.springframework.dao.DuplicateKeyException e) {
+      throw fail(HttpStatus.CONFLICT, "该账号已被使用");
+    }
+  }
+
   private final RepairDao dao;
   private final SchedulingManage scheduler;
   private final BCryptPasswordEncoder passwords = new BCryptPasswordEncoder();

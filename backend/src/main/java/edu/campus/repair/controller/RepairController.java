@@ -21,6 +21,20 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/v1")
 public class RepairController {
+  public record Credentials(
+      @NotBlank @Pattern(regexp = "[a-zA-Z0-9_-]{3,60}") String username,
+      @NotBlank @Size(max = 100) String currentPassword,
+      @NotNull @Size(max = 72) String newPassword) {}
+
+  @PatchMapping("/accounts/me/credentials")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void credentials(@Valid @RequestBody Credentials body, HttpServletRequest request) {
+    csrf(request);
+    manage.changeCredentials(
+        actor(request), body.username(), body.currentPassword(), body.newPassword());
+    request.getSession().invalidate();
+  }
+
   private final RepairManage manage;
 
   @Value("${app.upload-dir}")

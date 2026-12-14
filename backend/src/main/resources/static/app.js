@@ -134,6 +134,11 @@ async function workspace() {
     b.onclick = createAccount;
     document.querySelector(".workspace-top .actions").prepend(b);
   }
+  const settings = document.createElement("button");
+  settings.textContent = "账号设置";
+  settings.className = "secondary small";
+  settings.onclick = accountSettings;
+  document.querySelector(".workspace-top .actions").append(settings);
   document.querySelector("#logout").onclick = safe(async () => {
     await api("/auth/session", "DELETE");
     location.href = "/";
@@ -345,5 +350,37 @@ function createAccount() {
     await api("/accounts", "POST", body);
     m.close();
     toast("账号已创建，请安全地告知使用者");
+  });
+}
+
+function accountSettings() {
+  const m = modal(
+    `<h2 id="settings-title">账号设置</h2><p class="hint">修改后请重新登录。</p><form id="account-settings"><label for="settings-user">登录账号</label><input id="settings-user" name="username" value="${esc(me.username)}" pattern="[a-zA-Z0-9_-]{3,60}" maxlength="60" required autocomplete="username"><p class="hint">3～60 位字母、数字、下划线或连字符</p><label for="settings-current">原密码</label><input id="settings-current" name="currentPassword" type="password" required maxlength="100" autocomplete="current-password"><label for="settings-new">新密码</label><input id="settings-new" name="newPassword" type="password" minlength="6" maxlength="72" autocomplete="new-password" placeholder="不修改密码则留空"><label for="settings-confirm">确认新密码</label><input id="settings-confirm" name="confirmPassword" type="password" maxlength="72" autocomplete="new-password"><p id="settings-error" role="alert" class="hint" style="color:var(--red)"></p><button class="full">保存修改</button></form>`,
+  );
+  m.setAttribute("aria-labelledby", "settings-title");
+  document.querySelector("#account-settings").onsubmit = safe(async (e) => {
+    const f = Object.fromEntries(new FormData(e.target));
+    const error = document.querySelector("#settings-error");
+    error.textContent = "";
+    if (f.newPassword !== f.confirmPassword) {
+      error.textContent = "两次输入的新密码不一致";
+      return;
+    }
+    if (f.username === me.username && !f.newPassword) {
+      error.textContent = "请修改账号或填写新密码";
+      return;
+    }
+    const portal = me.role === "USER" ? "user" : "logistics";
+    try {
+      await api("/accounts/me/credentials", "PATCH", {
+        username: f.username,
+        currentPassword: f.currentPassword,
+        newPassword: f.newPassword,
+      });
+    } catch (err) {
+      error.textContent = err.message;
+      return;
+    }
+    location.href = "/login/" + portal;
   });
 }

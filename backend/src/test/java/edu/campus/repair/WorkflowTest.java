@@ -26,6 +26,24 @@ import org.springframework.test.web.servlet.MockMvc;
     })
 @AutoConfigureMockMvc
 class WorkflowTest {
+  @Test
+  void credentialsValidationAndLogin() {
+    var admin = m.login("admin", "Test-Only-Password-2026", "logistics");
+    String username = "account_test";
+    m.createAccount(admin, username, "Initial-Password-2026", "测试账号", "USER", "", 1);
+    var person = m.login(username, "Initial-Password-2026", "user");
+    assertThrows(
+        Exception.class, () -> m.changeCredentials(person, "account_new", "wrong", "654321"));
+    assertThrows(
+        Exception.class,
+        () -> m.changeCredentials(person, "student", "Initial-Password-2026", "654321"));
+    m.changeCredentials(person, "account_new", "Initial-Password-2026", "654321");
+    assertThrows(Exception.class, () -> m.login(username, "Initial-Password-2026", "user"));
+    var changed = m.login("account_new", "654321", "user");
+    m.changeCredentials(changed, "account_final", "654321", "");
+    assertNotNull(m.login("account_final", "654321", "user"));
+  }
+
   @Autowired RepairManage m;
   @Autowired RepairDao dao;
   @Autowired MockMvc mvc;

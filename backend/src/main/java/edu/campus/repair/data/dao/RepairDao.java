@@ -7,6 +7,10 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class RepairDao {
+  public int updateCredentials(long id, String username, String hash) {
+    return update("UPDATE accounts SET username=?,password_hash=? WHERE id=?", username, hash, id);
+  }
+
   private final JdbcTemplate db;
 
   public RepairDao(JdbcTemplate db) {
