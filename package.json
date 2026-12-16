@@ -4,8 +4,9 @@
   "private": true,
   "description": "Optional browser smoke test tools; not required to build or run the Java application",
   "scripts": {
+    "dev": "node tools/frontend-dev.cjs",
     "test:browser": "node tests/browser-smoke.cjs",
-    "format:view": "prettier --write backend/src/main/resources/static/* tests/*.cjs"
+    "format:view": "prettier --write frontend/*.{html,css,js} tests/*.cjs tools/frontend-dev.cjs"
   },
   "devDependencies": {
     "prettier": "3.7.4",

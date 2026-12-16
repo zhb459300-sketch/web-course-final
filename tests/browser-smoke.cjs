@@ -10,11 +10,7 @@ const path = require("node:path");
   const base = process.env.BASE_URL || "http://127.0.0.1:8080";
   const browser = await puppeteer.launch({
     headless: true,
-    executablePath:
-      process.env.CHROME_PATH ||
-      (process.platform === "win32"
-        ? "C:/Program Files/Google/Chrome/Application/chrome.exe"
-        : puppeteer.executablePath()),
+    executablePath: process.env.CHROME_PATH || puppeteer.executablePath(),
     args: ["--no-sandbox"],
   });
   const errors = [];

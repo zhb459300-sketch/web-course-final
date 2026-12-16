@@ -1,5 +1,7 @@
 # 第一版使用与 Ubuntu 部署
 
+> 2026-12-16：已改为独立前后端部署。最新启动及路径规则见[前后端分离与资源路径](前后端分离与资源路径.md)。本地需同时启动 Java API 与前端服务。
+
 ## 1. 当前实现
 
 - Java 17、Spring Boot 3.4.12、MySQL，RESTful JSON API。
@@ -12,7 +14,7 @@
 
 首版使用原生浏览器技术实现 view，无需 Node.js 构建。框架选择并非课程硬性要求，因此暂不引入 Vue，保留后续替换空间。
 
-页面路由位于 Java 的 `view/PageView`，业务接口位于 `controller`，所有 SQL 位于 `data/dao`。返修回到待接单队列，避免打断维修人员正在处理的其他工单。
+页面位于独立 `frontend/`，业务接口位于 `controller`，所有 SQL 位于 `data/dao`。返修回到待接单队列，避免打断维修人员正在处理的其他工单。
 
 ## 2. 本地运行（Java 17 + Maven 3.9 + MySQL）
 
@@ -36,7 +38,7 @@ mvn spring-boot:run
 
 若默认 Java 不是 17，请先配置 `JAVA_HOME`。运行测试：`mvn -f backend/pom.xml verify`。
 
-3. 打开 http://localhost:8080 。初次启动自动执行 `backend/src/main/resources/schema.sql` 建表。
+3. 另开终端在仓库根目录执行 `npm run dev`，打开 http://localhost:5173 。Java 默认 8080 端口仅提供 API。初次启动自动执行 `backend/src/main/resources/schema.sql` 建表。
 
 | 账号 | 入口 | 角色 |
 | --- | --- | --- |

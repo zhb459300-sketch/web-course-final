@@ -3,11 +3,7 @@ const assert = require("node:assert/strict");
 (async () => {
   const browser = await puppeteer.launch({
     headless: true,
-    executablePath:
-      process.env.CHROME_PATH ||
-      (process.platform === "win32"
-        ? "C:/Program Files/Google/Chrome/Application/chrome.exe"
-        : puppeteer.executablePath()),
+    executablePath: process.env.CHROME_PATH || puppeteer.executablePath(),
   });
   try {
     const page = await browser.newPage();

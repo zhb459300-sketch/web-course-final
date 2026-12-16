@@ -28,7 +28,7 @@ data/dao             JDBC 参数化数据库访问
 MySQL                持久数据
 ```
 
-源码位于 `backend/`；view 位于 `backend/src/main/resources/static/`，由 Java 应用同域提供服务，无需独立前端构建。
+前端位于 `frontend/`，由独立 Nginx 提供；Java 后端位于 `backend/`，仅提供 REST API。通过 `/api/` 同域反向代理。详见[前后端分离与资源路径](docs/前后端分离与资源路径.md)。
 
 ## 快速启动
 
