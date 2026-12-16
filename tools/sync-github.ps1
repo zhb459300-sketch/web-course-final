@@ -24,8 +24,18 @@ try {
         if ($attempt -gt 1) {
             # Resolve afresh, for this process only. Git still verifies github.com's TLS certificate.
             try {
-                $answer = Resolve-DnsName github.com -Server 1.1.1.1 -Type A -DnsOnly -QuickTimeout -ErrorAction Stop |
-                    Where-Object IPAddress | Select-Object -First 1
+                $answers = foreach ($resolver in @('1.1.1.1','8.8.8.8')) {
+                    Resolve-DnsName github.com -Server $resolver -Type A -DnsOnly -QuickTimeout -ErrorAction SilentlyContinue |
+                        Where-Object IPAddress
+                }
+                $answer = $null
+                foreach ($candidate in ($answers | Sort-Object IPAddress -Unique)) {
+                    $candidateAddress = $null
+                    if (-not [System.Net.IPAddress]::TryParse($candidate.IPAddress,[ref]$candidateAddress)) { continue }
+                    if ($candidateAddress.AddressFamily -ne [System.Net.Sockets.AddressFamily]::InterNetwork) { continue }
+                    $httpCode = & curl.exe -sS -o NUL -w '%{http_code}' --connect-timeout 3 --max-time 4 --resolve "github.com:443:$candidateAddress" https://github.com/ 2>$null
+                    if ($LASTEXITCODE -eq 0 -and $httpCode -eq '200') { $answer=$candidate; break }
+                }
                 $parsedAddress = $null
                 if ($answer -and [System.Net.IPAddress]::TryParse($answer.IPAddress, [ref]$parsedAddress) -and
                     $parsedAddress.AddressFamily -eq [System.Net.Sockets.AddressFamily]::InterNetwork) {
