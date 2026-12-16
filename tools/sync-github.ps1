@@ -21,6 +21,21 @@ try {
         $info = New-Object System.Diagnostics.ProcessStartInfo
         $info.FileName = (Get-Command git.exe).Source
         $info.Arguments = '-c http.version=HTTP/1.1 -c http.lowSpeedLimit=100 -c http.lowSpeedTime=20 push --porcelain origin main'
+        if ($attempt -gt 1) {
+            # Resolve afresh, for this process only. Git still verifies github.com's TLS certificate.
+            try {
+                $answer = Resolve-DnsName github.com -Server 1.1.1.1 -Type A -DnsOnly -QuickTimeout -ErrorAction Stop |
+                    Where-Object IPAddress | Select-Object -First 1
+                $parsedAddress = $null
+                if ($answer -and [System.Net.IPAddress]::TryParse($answer.IPAddress, [ref]$parsedAddress) -and
+                    $parsedAddress.AddressFamily -eq [System.Net.Sockets.AddressFamily]::InterNetwork) {
+                    Write-Host "Trying a freshly resolved GitHub endpoint: $parsedAddress"
+                    $info.Arguments = "-c http.curloptResolve=github.com:443:$parsedAddress " + $info.Arguments
+                }
+            } catch {
+                Write-Warning 'Alternative DNS unavailable; retaining normal name resolution.'
+            }
+        }
         $info.WorkingDirectory = $repoPath
         $info.UseShellExecute = $false
         $info.CreateNoWindow = $true
