@@ -145,10 +145,11 @@ public class RepairController {
       @RequestParam(defaultValue = "1") int page,
       @RequestParam(defaultValue = "30") int size,
       @RequestParam(required = false) String status,
+      @RequestParam(defaultValue = "false") boolean archived,
       HttpServletRequest r) {
     if (page < 1 || page > 10000 || size < 1 || size > 100)
       throw RepairManage.fail(HttpStatus.BAD_REQUEST, "分页参数无效");
-    return manage.orders(actor(r), page, size, status);
+    return manage.orders(actor(r), page, size, status, archived);
   }
 
   @PostMapping("/work-orders")
@@ -223,8 +224,26 @@ public class RepairController {
   }
 
   @GetMapping("/statistics")
-  public Object statistics(HttpServletRequest r) {
-    return manage.stats(actor(r));
+  public Object statistics(
+      @RequestParam(defaultValue = "false") boolean archived, HttpServletRequest r) {
+    return manage.stats(actor(r), archived);
+  }
+
+  @GetMapping("/order-retention")
+  public Object retention(
+      @RequestParam(required = false) Integer completedDays,
+      @RequestParam(required = false) Integer rejectedDays,
+      HttpServletRequest r) {
+    return manage.previewRetention(actor(r), completedDays, rejectedDays);
+  }
+
+  public record Retention(int completedDays, int rejectedDays) {}
+
+  @PutMapping("/order-retention")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void setRetention(@RequestBody Retention body, HttpServletRequest r) {
+    csrf(r);
+    manage.setRetention(actor(r), body.completedDays(), body.rejectedDays());
   }
 
   @PostMapping("/work-orders/{id}/attachments")

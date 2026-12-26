@@ -152,14 +152,16 @@ public class RepairManage {
   }
 
   public List<Map<String, Object>> orders(
-      Map<String, Object> actor, int page, int size, String status) {
+      Map<String, Object> actor, int page, int size, String status, boolean archived) {
     if (actor == null) throw fail(HttpStatus.UNAUTHORIZED, "请先登录");
     return dao.listOrders(
         "USER".equals(actor.get("role")) ? number(actor, "id") : null,
         "WORKER".equals(actor.get("role")) ? number(actor, "id") : null,
         status,
         page,
-        size);
+        size,
+        retention().cutoffs(),
+        archived);
   }
 
   public Map<String, Object> detail(long id, Map<String, Object> actor) {
@@ -390,14 +392,66 @@ public class RepairManage {
     event(id, actor, "EVALUATE", rating + " 星：" + note);
   }
 
-  public List<Map<String, Object>> stats(Map<String, Object> actor) {
+  public List<Map<String, Object>> stats(Map<String, Object> actor, boolean archived) {
     role(actor, "MANAGER", "ADMIN");
-    return dao.countByStatus();
+    return dao.countByStatus(retention().cutoffs(), archived);
   }
 
+  private record Retention(int completedDays, int rejectedDays) {
+    Retention {
+      if (completedDays < 1 || completedDays > 3650 || rejectedDays < 1 || rejectedDays > 3650)
+        throw fail(HttpStatus.BAD_REQUEST, "保留期限须为 1 至 3650 天");
+    }
+
+    RepairDao.Cutoffs cutoffs() {
+      Instant now = Instant.now();
+      return new RepairDao.Cutoffs(
+          Timestamp.from(now.minus(Duration.ofDays(completedDays))),
+          Timestamp.from(now.minus(Duration.ofDays(rejectedDays))));
+    }
+  }
+
+  private Retention retention() {
+    var row = dao.retention();
+    return new Retention((int) number(row, "completed_days"), (int) number(row, "rejected_days"));
+  }
+
+  public Map<String, Object> previewRetention(
+      Map<String, Object> actor, Integer completedDays, Integer rejectedDays) {
+    role(actor, "ADMIN");
+    var saved = retention();
+    var proposed =
+        new Retention(
+            completedDays == null ? saved.completedDays() : completedDays,
+            rejectedDays == null ? saved.rejectedDays() : rejectedDays);
+    var totals = new HashMap<String, Long>();
+    for (var row : dao.countByStatus(proposed.cutoffs(), true))
+      totals.put((String) row.get("status"), number(row, "total"));
+    return Map.of(
+        "completedDays",
+        proposed.completedDays(),
+        "rejectedDays",
+        proposed.rejectedDays(),
+        "archivedCompleted",
+        totals.getOrDefault("COMPLETED", 0L),
+        "archivedRejected",
+        totals.getOrDefault("REJECTED", 0L));
+  }
+
+  @Transactional
+  public void setRetention(Map<String, Object> actor, int completedDays, int rejectedDays) {
+    role(actor, "ADMIN");
+    var policy = new Retention(completedDays, rejectedDays);
+    dao.setRetention(policy.completedDays(), policy.rejectedDays());
+  }
+
+  @Transactional
   public void attachment(long orderId, Map<String, Object> actor, String id, String type) {
-    var w = accessible(orderId, actor);
     role(actor, "USER", "WORKER");
+    raw(orderId, true);
+    var w = accessible(orderId, actor);
+    if (Set.of("COMPLETED", "REJECTED").contains(w.get("status")))
+      throw fail(HttpStatus.CONFLICT, "已结束的工单不能再上传图片");
     if ("WORKER".equals(actor.get("role"))
         && !Objects.equals(w.get("assignee_id"), actor.get("id")))
       throw fail(HttpStatus.FORBIDDEN, "请先接单再上传维修图片");

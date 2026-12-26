@@ -1,5 +1,6 @@
 package edu.campus.repair.data.dao;
 
+import java.sql.Timestamp;
 import java.util.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -192,8 +193,35 @@ public class RepairDao {
     return one("SELECT id FROM order_events WHERE order_id=? AND action='EVALUATE'", args);
   }
 
-  public List<Map<String, Object>> countByStatus(Object... args) {
-    return query("SELECT status,COUNT(*) AS total FROM work_orders GROUP BY status", args);
+  public Map<String, Object> retention() {
+    return one("SELECT completed_days,rejected_days FROM order_retention WHERE id=1");
+  }
+
+  public void setRetention(int completed, int rejected) {
+    update(
+        "UPDATE order_retention SET completed_days=?,rejected_days=? WHERE id=1",
+        completed,
+        rejected);
+  }
+
+  // End states have no later status transitions. Their updated_at is the confirmation/rejection
+  // time. Evaluations and photos are separate records and do not restart either window.
+  private static final String ARCHIVED =
+      "((w.status='COMPLETED' AND w.updated_at<=?) OR (w.status='REJECTED' AND w.updated_at<=?))";
+
+  public record Cutoffs(Timestamp completed, Timestamp rejected) {}
+
+  private String scope(boolean archived) {
+    return archived ? ARCHIVED : "NOT " + ARCHIVED;
+  }
+
+  public List<Map<String, Object>> countByStatus(Cutoffs cutoffs, boolean archived) {
+    return query(
+        "SELECT w.status,COUNT(*) AS total FROM work_orders w WHERE "
+            + scope(archived)
+            + " GROUP BY w.status",
+        cutoffs.completed(),
+        cutoffs.rejected());
   }
 
   public int insertAttachment(Object... args) {
@@ -209,11 +237,20 @@ public class RepairDao {
   }
 
   public List<Map<String, Object>> listOrders(
-      Long ownerId, Long assigneeId, String status, int page, int size) {
+      Long ownerId,
+      Long assigneeId,
+      String status,
+      int page,
+      int size,
+      Cutoffs cutoffs,
+      boolean archived) {
     String sql =
         "SELECT w.*, a.name AS owner_name, b.name AS assignee_name FROM work_orders w JOIN accounts"
-            + " a ON a.id=w.owner_id LEFT JOIN accounts b ON b.id=w.assignee_id WHERE 1=1";
+            + " a ON a.id=w.owner_id LEFT JOIN accounts b ON b.id=w.assignee_id WHERE "
+            + scope(archived);
     List<Object> args = new ArrayList<>();
+    args.add(cutoffs.completed());
+    args.add(cutoffs.rejected());
     if (ownerId != null) {
       sql += " AND owner_id=?";
       args.add(ownerId);
@@ -231,7 +268,10 @@ public class RepairDao {
       sql += " AND status=?";
       args.add(status);
     }
-    sql += " ORDER BY emergency DESC,deadline_at,id LIMIT ? OFFSET ?";
+    sql +=
+        archived
+            ? " ORDER BY w.updated_at DESC,w.id DESC LIMIT ? OFFSET ?"
+            : " ORDER BY emergency DESC,deadline_at,id LIMIT ? OFFSET ?";
     args.add(size);
     args.add((page - 1) * size);
     return query(sql, args.toArray());

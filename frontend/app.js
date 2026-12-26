@@ -29,6 +29,7 @@ let token = "",
   me = null,
   selected = null,
   page = 1,
+  archived = false,
   filter = "",
   rows = [];
 const esc = (s) =>
@@ -132,6 +133,12 @@ async function workspace() {
       "",
     )}</select><button id="refresh" class="secondary small">刷新</button><span class="hint">按紧急程度与截止时间排列</span></div><div id="orders" class="orders"></div><div class="pager"><button id="prev" class="secondary small">上一页</button><span id="page"></span><button id="next" class="secondary small">下一页</button></div></div><aside id="detail" class="detail"><div class="empty">选择一条工单，查看处理详情。</div></aside></div><dialog id="modal"></dialog>`;
   if (me.role === "ADMIN") {
+    const retention = document.createElement("button");
+    retention.id = "retention";
+    retention.className = "secondary small";
+    retention.textContent = "工单归档设置";
+    retention.onclick = safe(retentionSettings);
+    document.querySelector(".workspace-top .actions").prepend(retention);
     const b = document.createElement("button");
     b.textContent = "创建账号";
     b.className = "secondary";
@@ -151,6 +158,19 @@ async function workspace() {
     .querySelector("#new-order")
     ?.addEventListener("click", () => campusPicker());
   document.querySelector("#plan")?.addEventListener("click", safe(showPlan));
+  const toolbar = document.querySelector(".toolbar");
+  toolbar.insertAdjacentHTML(
+    "afterbegin",
+    `
+    <select id="scope" aria-label="工单范围">
+      <option value="current">当前工单</option>
+      <option value="history">历史归档</option>
+    </select>`,
+  );
+  document.querySelector("#scope").onchange = safe(async (e) => {
+    resetScope(e.target.value === "history");
+    await loadOrders();
+  });
   document.querySelector("#refresh").onclick = safe(loadOrders);
   document.querySelector("#status").onchange = safe(async (e) => {
     filter = e.target.value;
@@ -185,10 +205,30 @@ async function workspace() {
     campusPicker();
   }
 }
+function resetScope(history) {
+  archived = history;
+  selected = null;
+  document.querySelector("#detail").innerHTML =
+    '<div class="empty">选择一条工单，查看处理详情。</div>';
+  document.querySelector("#scope").value = archived ? "history" : "current";
+  filter = document.querySelector("#status").value = "";
+  page = 1;
+  for (const option of document.querySelectorAll("#status option")) {
+    option.hidden =
+      archived && !["", "COMPLETED", "REJECTED"].includes(option.value);
+  }
+  document.querySelector(".toolbar .hint").textContent = archived
+    ? "按结束时间从新到旧排列"
+    : "按紧急程度与截止时间排列";
+}
+let listRequest = 0;
 async function loadOrders() {
-  rows = await api(
-    `/work-orders?page=${page}&size=30&status=${encodeURIComponent(filter)}`,
+  const request = ++listRequest;
+  const result = await api(
+    `/work-orders?page=${page}&size=30&status=${encodeURIComponent(filter)}&archived=${archived}`,
   );
+  if (request !== listRequest) return;
+  rows = result;
   document.querySelector("#page").textContent = "第 " + page + " 页";
   document.querySelector("#prev").disabled = page === 1;
   document.querySelector("#next").disabled = rows.length < 30;
@@ -199,7 +239,9 @@ async function loadOrders() {
             `<article class="order ${selected === w.id ? "active" : ""}" data-id="${w.id}" tabindex="0" role="button"><div class="order-meta"><span>REPAIR / #${String(w.id).padStart(4, "0")}</span><span class="badge ${w.emergency ? "danger" : ""}">${w.emergency ? "紧急 · " : ""}${statuses[w.status] || esc(w.status)}</span></div><h3>${esc(w.title)}</h3><div class="order-meta"><span>${w.building} 号楼 · ${esc(w.category)} · ${esc(w.owner_name)}</span><span>截止 ${date(w.deadline_at)}</span></div></article>`,
         )
         .join("")
-    : '<div class="empty">当前没有工单。<br><span class="hint">新的报修与处理进展会显示在这里。</span></div>';
+    : archived
+      ? '<div class="empty">暂无符合条件的历史工单。</div>'
+      : '<div class="empty">当前没有工单。<br><span class="hint">已结束较久的工单可在「历史归档」中查找。</span></div>';
   document.querySelectorAll("[data-id]").forEach((el) => {
     el.onclick = safe(() => detail(Number(el.dataset.id), true));
     el.onkeydown = (e) => {
@@ -207,7 +249,8 @@ async function loadOrders() {
     };
   });
   if (["MANAGER", "ADMIN"].includes(me.role)) {
-    const stats = await api("/statistics");
+    const stats = await api("/statistics?archived=" + archived);
+    if (request !== listRequest) return;
     document.querySelector("#stats").innerHTML = stats
       .map(
         (s) =>
@@ -292,9 +335,8 @@ function newOrder(building, room, previous) {
       building: Number(f.get("building")),
       room: f.get("room"),
     });
+    resetScope(false);
     selected = result.id;
-    filter = document.querySelector("#status").value = "";
-    page = 1;
     document.querySelector("#campus-picker").hidden = true;
     document.querySelector(".work-grid").hidden = false;
     if (photo?.size) {
@@ -472,8 +514,85 @@ async function showPlan() {
   for (const b of m.querySelectorAll("[data-plan-id]"))
     b.onclick = safe(async () => {
       m.close();
+      if (archived) {
+        resetScope(false);
+        await loadOrders();
+      }
       await detail(Number(b.dataset.planId), true);
     });
+}
+async function retentionSettings() {
+  const settings = await api("/order-retention");
+  const m = modal(`
+    <h2>工单归档设置</h2>
+    <p>工单结束后，在当前列表保留以下天数。到期后可在「历史归档」中查看。</p>
+    <form id="retention-form">
+      <div class="inline">
+        <div><label for="completed-days">确认完成后（天）</label>
+        <input id="completed-days" name="completedDays" type="number" min="1" max="3650" required value="${settings.completedDays}"></div>
+        <div><label for="rejected-days">审核驳回后（天）</label>
+        <input id="rejected-days" name="rejectedDays" type="number" min="1" max="3650" required value="${settings.rejectedDays}"></div>
+      </div>
+      <p class="hint">可设 1 至 3650 天。未结束的工单不受影响。调长天数可让符合条件的历史工单回到当前列表。</p>
+      <div class="notice" id="retention-preview" role="status"></div>
+      <p class="hint">保存后立即生效，工单、图片、评价和处理记录均保留。</p>
+      <div class="actions"><button type="button" class="secondary" id="preview">预览归档数量</button>
+      <button id="save-retention" disabled>保存设置</button></div>
+    </form>`);
+  const form = m.querySelector("#retention-form");
+  const summary = form.querySelector("#retention-preview");
+  const save = form.querySelector("#save-retention");
+  const values = () => ({
+    completedDays: form.elements.completedDays.valueAsNumber,
+    rejectedDays: form.elements.rejectedDays.valueAsNumber,
+  });
+  let preview;
+  function show(data, label) {
+    preview = data;
+    summary.textContent = `${label}共 ${data.archivedCompleted + data.archivedRejected} 单，其中已完成 ${data.archivedCompleted} 单，已驳回 ${data.archivedRejected} 单。`;
+  }
+  show(settings, "当前归档");
+  form.oninput = () => {
+    preview = null;
+    save.disabled = true;
+    summary.textContent = "请先预览新设置下的归档数量。";
+  };
+  form.querySelector("#preview").onclick = safe(async () => {
+    if (!form.reportValidity()) return;
+    const params = new URLSearchParams(values());
+    try {
+      const data = await api("/order-retention?" + params);
+      if (params.toString() !== new URLSearchParams(values()).toString())
+        return;
+      show(data, "保存后预计归档");
+      save.disabled = false;
+    } catch (error) {
+      summary.textContent = error.message;
+    }
+  });
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const body = values();
+    if (
+      save.disabled ||
+      !preview ||
+      body.completedDays !== preview.completedDays ||
+      body.rejectedDays !== preview.rejectedDays
+    )
+      return;
+    save.disabled = true;
+    try {
+      await api("/order-retention", "PUT", body);
+    } catch (error) {
+      summary.textContent = error.message;
+      save.disabled = !preview;
+      return;
+    }
+    m.close();
+    resetScope(archived);
+    toast("归档设置已保存");
+    await safe(loadOrders)();
+  };
 }
 try {
   token = (await api("/auth/csrf")).token;

@@ -6,7 +6,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import edu.campus.repair.data.dao.RepairDao;
 import edu.campus.repair.manage.RepairManage;
+import java.sql.Timestamp;
+import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,6 +58,7 @@ class WorkflowTest {
   @Autowired RepairManage m;
   @Autowired RepairDao dao;
   @Autowired MockMvc mvc;
+  @Autowired org.springframework.jdbc.core.JdbcTemplate db;
   Map<String, Object> user, manager, worker;
 
   @BeforeEach
@@ -62,6 +66,103 @@ class WorkflowTest {
     user = m.login("student", "Test-Only-Password-2026", "user");
     manager = m.login("logistics", "Test-Only-Password-2026", "logistics");
     worker = m.login("electrician", "Test-Only-Password-2026", "logistics");
+  }
+
+  private long aged(String status, int days) {
+    long id = m.create(user, "历史工单", "测试归档", "电气", 2, "205");
+    db.update(
+        "UPDATE work_orders SET status=?, updated_at=?, created_at=? WHERE id=?",
+        status,
+        Timestamp.from(Instant.now().minus(Duration.ofDays(days))),
+        Timestamp.from(Instant.now().minus(Duration.ofDays(100))),
+        id);
+    return id;
+  }
+
+  @Test
+  @org.springframework.transaction.annotation.Transactional
+  void retentionSeparatesClosedOrdersAndRespectsOwnership() {
+    var admin = m.login("admin", "Test-Only-Password-2026", "logistics");
+    long completed = aged("COMPLETED", 31);
+    long rejected = aged("REJECTED", 8);
+    long fresh = aged("COMPLETED", 29);
+    long recentRejection = aged("REJECTED", 6);
+    db.update("UPDATE work_orders SET assignee_id=? WHERE id=?", worker.get("id"), completed);
+    for (var state :
+        List.of(
+            "PENDING_REVIEW",
+            "PENDING_ASSIGNMENT",
+            "ASSIGNED",
+            "IN_PROGRESS",
+            "PENDING_CONFIRMATION")) aged(state, 90);
+    var archived = m.orders(user, 1, 30, "", true);
+    assertEquals(
+        List.of(rejected, completed),
+        archived.stream().map(row -> RepairManage.number(row, "id")).toList());
+    assertEquals(1, m.orders(worker, 1, 30, "", true).size());
+    assertEquals(2, m.stats(manager, true).size());
+    assertEquals(1, m.orders(manager, 1, 30, "COMPLETED", true).size());
+    var current = m.orders(manager, 1, 100, "", false);
+    assertTrue(current.stream().anyMatch(row -> RepairManage.number(row, "id") == fresh));
+    assertTrue(current.stream().anyMatch(row -> RepairManage.number(row, "id") == recentRejection));
+    assertFalse(current.stream().anyMatch(row -> RepairManage.number(row, "id") == completed));
+    long other = m.createAccount(admin, "other_owner", "Other-User-2026", "其他用户", "USER", "", 1);
+    assertTrue(m.orders(m.account(other), 1, 30, "", true).isEmpty());
+    assertEquals(2L, m.previewRetention(admin, 15, 5).get("archivedCompleted"));
+    assertEquals(30, m.previewRetention(admin, null, null).get("completedDays"));
+    m.setRetention(admin, 60, 20);
+    assertTrue(m.orders(admin, 1, 30, "", true).isEmpty());
+    m.setRetention(admin, 1, 1);
+    assertEquals(4, m.orders(admin, 1, 100, "", true).size());
+    m.evaluate(completed, user, 5, "评价后仍归档");
+    assertEquals(4, m.orders(admin, 1, 100, "", true).size());
+    assertNotNull(dao.findEvaluation(completed));
+    assertThrows(
+        org.springframework.web.server.ResponseStatusException.class,
+        () -> m.attachment(completed, user, "later", "image/png"));
+  }
+
+  @Test
+  @org.springframework.transaction.annotation.Transactional
+  void onlyAdminCanPreviewAndSaveRetentionSettings() throws Exception {
+    var session = new MockHttpSession();
+    session.setAttribute("csrf", "test");
+    String endpoint = "/api/v1/order-retention";
+    String policy = "{\"completedDays\":60,\"rejectedDays\":10}";
+    for (var actor : List.of(user, manager, worker)) {
+      session.setAttribute("uid", RepairManage.number(actor, "id"));
+      mvc.perform(get(endpoint).session(session)).andExpect(status().isForbidden());
+      mvc.perform(
+              put(endpoint)
+                  .session(session)
+                  .header("X-CSRF-Token", "test")
+                  .contentType("application/json")
+                  .content(policy))
+          .andExpect(status().isForbidden());
+    }
+    var admin = m.login("admin", "Test-Only-Password-2026", "logistics");
+    session.setAttribute("uid", RepairManage.number(admin, "id"));
+    mvc.perform(put(endpoint).session(session).contentType("application/json").content(policy))
+        .andExpect(status().isForbidden());
+    for (String invalid : List.of("{}", "{\"completedDays\":1,\"rejectedDays\":3651}"))
+      mvc.perform(
+              put(endpoint)
+                  .session(session)
+                  .header("X-CSRF-Token", "test")
+                  .contentType("application/json")
+                  .content(invalid))
+          .andExpect(status().isBadRequest());
+    mvc.perform(
+            put(endpoint)
+                .session(session)
+                .header("X-CSRF-Token", "test")
+                .contentType("application/json")
+                .content(policy))
+        .andExpect(status().isNoContent());
+    mvc.perform(get(endpoint).session(session))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.completedDays").value(60))
+        .andExpect(jsonPath("$.rejectedDays").value(10));
   }
 
   @Test

@@ -38,6 +38,7 @@ class AnonymousApiTest {
             "/work-orders/1/assignment-suggestions",
             "/dispatch-plan",
             "/statistics",
+            "/order-retention",
             "/attachments/00000000-0000-0000-0000-000000000000"))
       mvc.perform(get("/api/v1" + path)).andExpect(status().isUnauthorized());
   }
@@ -49,6 +50,7 @@ class AnonymousApiTest {
     String token = (String) session.getAttribute("csrf");
     List<MockHttpServletRequestBuilder> requests =
         List.of(
+            put("/api/v1/order-retention").content("{\"completedDays\":30,\"rejectedDays\":7}"),
             post("/api/v1/accounts")
                 .content(
                     "{\"username\":\"intruder\",\"password\":\"Password-123456\",\"name\":\"x\",\"role\":\"ADMIN\",\"skill\":\"\",\"building\":1}"),

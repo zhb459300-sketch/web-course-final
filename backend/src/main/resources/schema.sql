@@ -23,3 +23,8 @@ CREATE TABLE IF NOT EXISTS attachments (
  id VARCHAR(36) PRIMARY KEY, order_id BIGINT NOT NULL, content_type VARCHAR(30) NOT NULL,
  FOREIGN KEY(order_id) REFERENCES work_orders(id)
 );
+CREATE TABLE IF NOT EXISTS order_retention (
+ id INT PRIMARY KEY, completed_days INT NOT NULL, rejected_days INT NOT NULL
+);
+INSERT INTO order_retention(id,completed_days,rejected_days)
+ SELECT 1,30,7 WHERE NOT EXISTS (SELECT 1 FROM order_retention WHERE id=1);
