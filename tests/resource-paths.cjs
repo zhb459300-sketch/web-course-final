@@ -6,7 +6,7 @@ for (const name of ["index.html", "app.js", "style.css"]) {
   const content = fs.readFileSync(path.join(root, name), "utf8");
   assert.doesNotMatch(
     content,
-    /[A-Za-z]:[\\/]|file:\/\/|https?:\/\/(?:localhost|127\.0\.0\.1)/,
+    /(?:^|[\s"'=(])[A-Za-z]:[\\/]|file:\/\/|https?:\/\/(?:localhost|127\.0\.0\.1)/,
     name,
   );
   assert.doesNotMatch(
