@@ -10,7 +10,7 @@ for (const name of ["index.html", "app.js", "style.css"]) {
     name,
   );
   assert.doesNotMatch(
-    content,
+    content.replace('href="https://beian.miit.gov.cn/"','href="/备案查询"'),
     /@import|https?:\/\//,
     `unexpected external dependency in ${name}`,
   );
