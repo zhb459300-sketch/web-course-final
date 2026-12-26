@@ -116,19 +116,22 @@ const p = require("puppeteer"),
       path: "docs/test-results/ui-recommendations.png",
       fullPage: true,
     });
-    await w.click("#close-modal");
-    await open(w, out.created[1]);
-    if (await w.$("#accept")) {
-      await waitPost(w, `/${out.created[1]}/acceptances`, () =>
-        w.click("#accept"),
-      );
-      await w.waitForSelector("#complete");
-      await w.type("#complete textarea", "网页验证完成维修");
-      await waitPost(w, `/${out.created[1]}/repair-records`, () =>
-        w.click("#complete button"),
-      );
-      out.checks.push("维修人员页面推荐与接单完成");
-    }
+    const target = `[data-plan-id="${out.created[1]}"]`;
+    assert.ok(await w.$(target), "推荐列表缺少测试工单的查看入口");
+    await w.click(target);
+    await w.waitForSelector("#detail h2");
+    assert.ok(await w.$("#accept"), "待领取工单缺少接单按钮");
+    assert.equal(await w.$("#photo-form"), null);
+    await waitPost(w, `/${out.created[1]}/acceptances`, () =>
+      w.click("#accept"),
+    );
+    await w.waitForSelector("#complete");
+    assert.ok(await w.$("#photo-form"));
+    await w.type("#complete textarea", "网页验证完成维修");
+    await waitPost(w, `/${out.created[1]}/repair-records`, () =>
+      w.click("#complete button"),
+    );
+    out.checks.push("维修人员页面推荐与接单完成");
     await open(u, out.created[1]);
     await u.waitForSelector("#confirm");
     await u.type("#confirm textarea", "网页确认问题已解决");
