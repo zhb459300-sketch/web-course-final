@@ -268,17 +268,9 @@ async function round(no) {
       return x;
     };
     async function uiReview(item, approve) {
-      await Promise.all([
-        m.p.waitForResponse((res) =>
-          res.url().startsWith(base + "/api/v1/statistics?"),
-        ),
-        m.p.select("#status", "PENDING_REVIEW"),
-      ]);
+      await m.p.select("#status", "PENDING_REVIEW");
       const sel = '[data-id="' + item.id + '"]';
       await m.p.waitForSelector(sel);
-      // The list renders before statistics and a possible selection refresh.
-      // Avoid clicking through a still-rendering filter in the full workflow.
-      await pause(400);
       await m.p.click(sel);
       await onDetail(m.p, item.id, "#review");
       await m.p.$eval("#review [name=minutes]", (el) => (el.value = "5"));

@@ -171,7 +171,9 @@ async function workspace() {
     resetScope(e.target.value === "history");
     await loadOrders();
   });
-  document.querySelector("#refresh").onclick = safe(loadOrders);
+  document.querySelector("#refresh").onclick = safe(() =>
+    refreshOrders(selected),
+  );
   document.querySelector("#status").onchange = safe(async (e) => {
     filter = e.target.value;
     page = 1;
@@ -221,7 +223,9 @@ function resetScope(history) {
     ? "按结束时间从新到旧排列"
     : "按紧急程度与截止时间排列";
 }
-let listRequest = 0;
+let listRequest = 0,
+  detailRequest = 0;
+// Filtering and paging must never re-render a form opened while statistics load.
 async function loadOrders() {
   const request = ++listRequest;
   const result = await api(
@@ -258,7 +262,9 @@ async function loadOrders() {
       )
       .join("");
   }
-  if (selected) await detail(selected);
+}
+async function refreshOrders(id) {
+  await Promise.all([loadOrders(), id && selected === id ? detail(id) : null]);
 }
 function modal(html) {
   const m = document.querySelector("#modal");
@@ -347,22 +353,43 @@ function newOrder(building, room, previous) {
       } catch (err) {
         toast("工单已创建，图片上传失败：" + err.message);
         m.close();
-        await loadOrders();
+        await refreshOrders(result.id);
         return;
       }
     }
     m.close();
     toast("报修已提交");
-    await loadOrders();
+    await refreshOrders(result.id);
   });
 }
+function hasReviewDraft() {
+  const form = document.querySelector("#review");
+  return (
+    form &&
+    Array.from(form.querySelectorAll("input, textarea")).some((field) =>
+      field.type === "checkbox"
+        ? field.checked !== field.defaultChecked
+        : field.value !== field.defaultValue,
+    )
+  );
+}
 async function detail(id, reveal = false) {
+  const panel = document.querySelector("#detail");
+  if (selected === id && hasReviewDraft()) {
+    if (reveal) panel.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  const request = ++detailRequest;
+  if (selected !== id) panel.textContent = "正在加载工单…";
   selected = id;
+  // Check again after the network round trip: the reviewer may have started typing.
+  const canRender = () =>
+    request === detailRequest && selected === id && !hasReviewDraft();
   let w;
   try {
     w = await api("/work-orders/" + id);
   } catch (err) {
-    if (selected !== id) return;
+    if (!canRender()) return;
     selected = null;
     document.querySelector("#detail").textContent = [403, 404].includes(
       err.status,
@@ -371,7 +398,7 @@ async function detail(id, reveal = false) {
       : "加载失败，请重新选择工单。";
     throw err;
   }
-  if (selected !== id) return;
+  if (!canRender()) return;
   document
     .querySelectorAll("[data-id]")
     .forEach((el) =>
@@ -423,9 +450,10 @@ async function detail(id, reveal = false) {
           "POST",
           body(new FormData(e.target), e.submitter),
         );
+        if (selector === "#review") form.remove();
         if (action === "repair-records") me.building = w.building;
         toast("操作成功");
-        await loadOrders();
+        await refreshOrders(id);
       });
   };
   submit("#review", "reviews", (f, b) => ({
@@ -456,11 +484,11 @@ async function detail(id, reveal = false) {
           document.querySelector("#detail").textContent =
             "工单已不可领取，请选择其他工单。";
         }
-        await loadOrders();
+        await refreshOrders(id);
         throw err;
       }
       toast("已接单，请在维修完成后提交结果");
-      await loadOrders();
+      await refreshOrders(id);
     }),
   );
   const pf = document.querySelector("#photo-form");
@@ -472,7 +500,7 @@ async function detail(id, reveal = false) {
         new FormData(e.target),
       );
       toast("图片已上传");
-      await detail(id);
+      if (selected === id) await detail(id);
     });
 }
 function localTime(d) {
