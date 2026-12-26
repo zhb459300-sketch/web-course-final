@@ -1,0 +1,116 @@
+[
+  {
+    "scenario": "loose",
+    "startBuilding": 8,
+    "farBuilding": 1,
+    "orders": [
+      24,
+      25
+    ],
+    "expected": [
+      25,
+      24
+    ],
+    "actual": [
+      25,
+      24
+    ],
+    "pass": true,
+    "plan": [
+      {
+        "id": 25,
+        "finish": "2026-12-26T06:19:29.413914564Z",
+        "slackMinutes": 414,
+        "travelMinutes": 0
+      },
+      {
+        "id": 24,
+        "finish": "2026-12-26T06:39:29.413914564Z",
+        "slackMinutes": 334,
+        "travelMinutes": 15
+      },
+      {
+        "id": 23,
+        "finish": "2026-12-26T07:39:29.413914564Z",
+        "slackMinutes": 1353,
+        "travelMinutes": 30
+      }
+    ]
+  },
+  {
+    "scenario": "tight",
+    "startBuilding": 1,
+    "farBuilding": 15,
+    "orders": [
+      26,
+      27
+    ],
+    "expected": [
+      26,
+      27
+    ],
+    "actual": [
+      26,
+      27
+    ],
+    "pass": true,
+    "plan": [
+      {
+        "id": 26,
+        "finish": "2026-12-26T06:49:30.293828505Z",
+        "slackMinutes": 9,
+        "travelMinutes": 30
+      },
+      {
+        "id": 23,
+        "finish": "2026-12-26T07:19:30.293828505Z",
+        "slackMinutes": 1373,
+        "travelMinutes": 0
+      },
+      {
+        "id": 27,
+        "finish": "2026-12-26T07:54:30.293828505Z",
+        "slackMinutes": 319,
+        "travelMinutes": 30
+      }
+    ]
+  },
+  {
+    "scenario": "emergency",
+    "startBuilding": 1,
+    "farBuilding": 15,
+    "orders": [
+      28,
+      29
+    ],
+    "expected": [
+      28,
+      29
+    ],
+    "actual": [
+      28,
+      29
+    ],
+    "pass": true,
+    "plan": [
+      {
+        "id": 28,
+        "finish": "2026-12-26T06:49:31.161140579Z",
+        "slackMinutes": 324,
+        "travelMinutes": 30
+      },
+      {
+        "id": 23,
+        "finish": "2026-12-26T07:19:31.161140579Z",
+        "slackMinutes": 1373,
+        "travelMinutes": 0
+      },
+      {
+        "id": 29,
+        "finish": "2026-12-26T07:54:31.161140579Z",
+        "slackMinutes": 319,
+        "travelMinutes": 30
+      }
+    ]
+  }
+]

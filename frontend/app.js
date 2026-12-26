@@ -313,6 +313,11 @@ async function detail(id) {
   if (manager && w.status === "PENDING_REVIEW") {
     controls = `<form id="review"><h3>审核与时限设置</h3><label>完成截止时间</label><input name="deadline" type="datetime-local" required value="${localTime(new Date(Date.now() + 24 * 3600e3))}"><label>预计维修时长（分钟）</label><input name="minutes" type="number" min="1" max="480" value="30" required><label><input name="emergency" type="checkbox"> 安全紧急故障（同时人工协调）</label><label>审核说明</label><textarea name="note" maxlength="2000" required>信息完整，安排维修。</textarea><div class="actions"><button name="approve" value="yes">审核通过</button><button name="approve" value="no" class="secondary">驳回</button></div></form>`;
   }
+  if (
+    me.role === "WORKER" &&
+    ["PENDING_ASSIGNMENT", "ASSIGNED"].includes(w.status)
+  )
+    controls = '<button id="accept">接单并开始维修</button>';
   if (me.role === "WORKER" && w.status === "IN_PROGRESS")
     controls =
       '<form id="complete"><h3>提交维修结果</h3><textarea name="note" required maxlength="2000" placeholder="记录原因与处理方式"></textarea><button class="full">维修完成，提交确认</button></form>';
