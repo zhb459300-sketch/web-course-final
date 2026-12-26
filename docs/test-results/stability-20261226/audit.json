@@ -1,0 +1,985 @@
+{
+  "timestamp": "2026-12-26T07:22:35.590852+00:00",
+  "batch": "stability-20261226",
+  "orderCounts": {
+    "REJECTED": 11,
+    "COMPLETED": 70
+  },
+  "siteStatusCounts": {
+    "COMPLETED": 95,
+    "REJECTED": 17
+  },
+  "pageSizes": [
+    30,
+    30,
+    30,
+    22
+  ],
+  "distinctOrders": 112,
+  "workerBuildings": {
+    "general": 15,
+    "plumber": 15,
+    "electrician": 1
+  },
+  "recommendationsEmpty": true,
+  "orders": [
+    {
+      "id": 32,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 33,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 34,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 35,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 36,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 37,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 38,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 39,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 40,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 41,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 42,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 43,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 44,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 45,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 46,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 47,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 48,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 49,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 50,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 51,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 52,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 53,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 54,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 55,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 56,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 57,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 58,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 59,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 60,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 61,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 62,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 63,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 64,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 65,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 66,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 67,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 68,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 69,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 70,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 71,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 72,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 73,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 74,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 75,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 76,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 77,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 78,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 79,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 80,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 81,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 82,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 83,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 84,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 85,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 86,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 87,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 88,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 89,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 90,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 91,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 92,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 93,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 94,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 95,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 96,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 97,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 98,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 99,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 100,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 101,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 102,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 103,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 104,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 105,
+      "status": "REJECTED",
+      "events": [
+        "CREATE",
+        "REJECT"
+      ]
+    },
+    {
+      "id": 106,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "REWORK",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 107,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 108,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 109,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 110,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 111,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    },
+    {
+      "id": 112,
+      "status": "COMPLETED",
+      "events": [
+        "CREATE",
+        "APPROVE",
+        "ACCEPT",
+        "COMPLETE",
+        "CONFIRM",
+        "EVALUATE"
+      ]
+    }
+  ]
+}

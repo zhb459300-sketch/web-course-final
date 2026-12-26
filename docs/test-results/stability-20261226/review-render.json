@@ -1,0 +1,16 @@
+{
+  "order": 40,
+  "viewport": [390, 844],
+  "method": "Filter pending review, click the visible test order, fill unsaved text in the first review form, then compare node identity and text 400 ms later. Reload before each trial. No form submissions in this comparison.",
+  "immediate": {
+    "detailRequests": [2, 2, 2, 2, 2],
+    "formReplaced": [true, true, true, true, true],
+    "valueKept": [false, false, false, false, false]
+  },
+  "wait400ms": {
+    "detailRequests": [1, 1, 1, 1, 1],
+    "formReplaced": [false, false, false, false, false],
+    "valueKept": [true, true, true, true, true]
+  },
+  "after": "Rejected the labelled test order via the normal manager review API. Started another full round with new orders."
+}

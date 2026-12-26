@@ -1,0 +1,48 @@
+{
+  "round": 2,
+  "tag": "stability-20261226-R02",
+  "started": "2026-12-26T07:18:17.538Z",
+  "ui": "mobile",
+  "orders": [
+    {
+      "id": 40,
+      "kind": "reject",
+      "building": 2,
+      "room": "303",
+      "category": "水务"
+    }
+  ],
+  "checks": [
+    {
+      "label": "retention-preview",
+      "pass": true
+    },
+    {
+      "label": "map-layout",
+      "pass": true
+    }
+  ],
+  "plans": [],
+  "errors": [],
+  "http": {
+    "200": 57,
+    "201": 1
+  },
+  "status": "interrupted",
+  "stage": "ui-reject-resubmit",
+  "startBuildings": {
+    "general": 15,
+    "plumber": 15,
+    "electrician": 1
+  },
+  "failure": "Error",
+  "finished": "2026-12-26T07:18:21.631Z",
+  "timing": {
+    "measured": 58,
+    "p50": 21,
+    "p95": 105,
+    "max": 155,
+    "postP95": 155,
+    "planP95": null
+  }
+}

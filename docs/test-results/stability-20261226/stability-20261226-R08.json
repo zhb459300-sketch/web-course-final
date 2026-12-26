@@ -1,0 +1,616 @@
+{
+  "round": 8,
+  "tag": "stability-20261226-R08",
+  "started": "2026-12-26T07:21:45.920Z",
+  "ui": "mobile",
+  "orders": [
+    {
+      "id": 89,
+      "kind": "reject",
+      "building": 8,
+      "room": "104",
+      "category": "水务",
+      "status": "REJECTED"
+    },
+    {
+      "id": 90,
+      "kind": "loose-far",
+      "building": 8,
+      "room": "104",
+      "category": "水务",
+      "worker": "general",
+      "from": 15,
+      "status": "COMPLETED"
+    },
+    {
+      "id": 91,
+      "kind": "loose-near",
+      "building": 15,
+      "room": "103",
+      "category": "水务",
+      "worker": "plumber",
+      "from": 15,
+      "status": "COMPLETED"
+    },
+    {
+      "id": 92,
+      "kind": "tight-far",
+      "building": 14,
+      "room": "104",
+      "category": "水务",
+      "worker": "plumber",
+      "from": 15,
+      "status": "COMPLETED"
+    },
+    {
+      "id": 93,
+      "kind": "tight-near",
+      "building": 15,
+      "room": "105",
+      "category": "水务",
+      "worker": "plumber",
+      "from": 14,
+      "status": "COMPLETED"
+    },
+    {
+      "id": 94,
+      "kind": "emergency-far",
+      "building": 12,
+      "room": "101",
+      "category": "电气",
+      "worker": "electrician",
+      "from": 1,
+      "status": "COMPLETED"
+    },
+    {
+      "id": 95,
+      "kind": "emergency-near",
+      "building": 1,
+      "room": "102",
+      "category": "电气",
+      "worker": "electrician",
+      "from": 12,
+      "status": "COMPLETED"
+    },
+    {
+      "id": 96,
+      "kind": "return",
+      "building": 15,
+      "room": "103",
+      "category": "水务",
+      "worker": "general",
+      "from": 8,
+      "status": "COMPLETED"
+    }
+  ],
+  "checks": [
+    {
+      "label": "retention-preview",
+      "pass": true
+    },
+    {
+      "label": "map-layout",
+      "pass": true
+    },
+    {
+      "label": "reject-REJECTED",
+      "pass": true
+    },
+    {
+      "label": "reject-unclaimable",
+      "pass": true
+    },
+    {
+      "label": "resubmit-prefill",
+      "pass": true
+    },
+    {
+      "label": "loose-far-PENDING_ASSIGNMENT",
+      "pass": true
+    },
+    {
+      "label": "loose-near-PENDING_ASSIGNMENT",
+      "pass": true
+    },
+    {
+      "label": "loose-plumber-eligibility",
+      "pass": true
+    },
+    {
+      "label": "loose-general-eligibility",
+      "pass": true
+    },
+    {
+      "label": "loose-electrician-eligibility",
+      "pass": true
+    },
+    {
+      "label": "loose-plumber-travel-91",
+      "pass": true
+    },
+    {
+      "label": "loose-plumber-travel-90",
+      "pass": true
+    },
+    {
+      "label": "loose-plumber-finish-90",
+      "pass": true
+    },
+    {
+      "label": "loose-general-travel-91",
+      "pass": true
+    },
+    {
+      "label": "loose-general-travel-90",
+      "pass": true
+    },
+    {
+      "label": "loose-general-finish-90",
+      "pass": true
+    },
+    {
+      "label": "loose-ordering",
+      "pass": true
+    },
+    {
+      "label": "one-winner",
+      "pass": true
+    },
+    {
+      "label": "single-active-order",
+      "pass": true
+    },
+    {
+      "label": "loose-near-IN_PROGRESS",
+      "pass": true
+    },
+    {
+      "label": "location-91",
+      "pass": true
+    },
+    {
+      "label": "loose-near-PENDING_CONFIRMATION",
+      "pass": true
+    },
+    {
+      "label": "loose-near-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "plan-location-title",
+      "pass": true
+    },
+    {
+      "label": "no-upload-before-claim",
+      "pass": true
+    },
+    {
+      "label": "upload-while-active-false",
+      "pass": true
+    },
+    {
+      "label": "ui-location-false",
+      "pass": true
+    },
+    {
+      "label": "loose-far-ASSIGNED",
+      "pass": true
+    },
+    {
+      "label": "upload-while-active-true",
+      "pass": true
+    },
+    {
+      "label": "ui-location-true",
+      "pass": true
+    },
+    {
+      "label": "repeat-evaluation",
+      "pass": true
+    },
+    {
+      "label": "loose-far-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "ui-event-sequence",
+      "pass": true
+    },
+    {
+      "label": "tight-far-PENDING_ASSIGNMENT",
+      "pass": true
+    },
+    {
+      "label": "tight-near-PENDING_ASSIGNMENT",
+      "pass": true
+    },
+    {
+      "label": "tight-general-eligibility",
+      "pass": true
+    },
+    {
+      "label": "tight-electrician-eligibility",
+      "pass": true
+    },
+    {
+      "label": "tight-plumber-eligibility",
+      "pass": true
+    },
+    {
+      "label": "tight-general-travel-92",
+      "pass": true
+    },
+    {
+      "label": "tight-general-travel-93",
+      "pass": true
+    },
+    {
+      "label": "tight-general-finish-93",
+      "pass": true
+    },
+    {
+      "label": "tight-plumber-travel-92",
+      "pass": true
+    },
+    {
+      "label": "tight-plumber-travel-93",
+      "pass": true
+    },
+    {
+      "label": "tight-plumber-finish-93",
+      "pass": true
+    },
+    {
+      "label": "tight-ordering",
+      "pass": true
+    },
+    {
+      "label": "tight-buffer",
+      "pass": true
+    },
+    {
+      "label": "tight-far-IN_PROGRESS",
+      "pass": true
+    },
+    {
+      "label": "location-92",
+      "pass": true
+    },
+    {
+      "label": "tight-far-PENDING_CONFIRMATION",
+      "pass": true
+    },
+    {
+      "label": "tight-far-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "tight-near-IN_PROGRESS",
+      "pass": true
+    },
+    {
+      "label": "location-93",
+      "pass": true
+    },
+    {
+      "label": "tight-near-PENDING_CONFIRMATION",
+      "pass": true
+    },
+    {
+      "label": "tight-near-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "emergency-far-PENDING_ASSIGNMENT",
+      "pass": true
+    },
+    {
+      "label": "emergency-near-PENDING_ASSIGNMENT",
+      "pass": true
+    },
+    {
+      "label": "emergency-plumber-eligibility",
+      "pass": true
+    },
+    {
+      "label": "emergency-general-eligibility",
+      "pass": true
+    },
+    {
+      "label": "emergency-electrician-eligibility",
+      "pass": true
+    },
+    {
+      "label": "emergency-electrician-travel-94",
+      "pass": true
+    },
+    {
+      "label": "emergency-electrician-travel-95",
+      "pass": true
+    },
+    {
+      "label": "emergency-electrician-finish-95",
+      "pass": true
+    },
+    {
+      "label": "emergency-general-travel-94",
+      "pass": true
+    },
+    {
+      "label": "emergency-general-travel-95",
+      "pass": true
+    },
+    {
+      "label": "emergency-general-finish-95",
+      "pass": true
+    },
+    {
+      "label": "emergency-ordering",
+      "pass": true
+    },
+    {
+      "label": "emergency-far-IN_PROGRESS",
+      "pass": true
+    },
+    {
+      "label": "location-94",
+      "pass": true
+    },
+    {
+      "label": "emergency-far-PENDING_CONFIRMATION",
+      "pass": true
+    },
+    {
+      "label": "emergency-far-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "emergency-near-IN_PROGRESS",
+      "pass": true
+    },
+    {
+      "label": "location-95",
+      "pass": true
+    },
+    {
+      "label": "emergency-near-PENDING_CONFIRMATION",
+      "pass": true
+    },
+    {
+      "label": "emergency-near-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "return-PENDING_ASSIGNMENT",
+      "pass": true
+    },
+    {
+      "label": "return-IN_PROGRESS",
+      "pass": true
+    },
+    {
+      "label": "location-96",
+      "pass": true
+    },
+    {
+      "label": "return-PENDING_CONFIRMATION",
+      "pass": true
+    },
+    {
+      "label": "return-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "reject-REJECTED",
+      "pass": true
+    },
+    {
+      "label": "event-count-89",
+      "pass": true
+    },
+    {
+      "label": "loose-far-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "event-count-90",
+      "pass": true
+    },
+    {
+      "label": "loose-near-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "event-count-91",
+      "pass": true
+    },
+    {
+      "label": "tight-far-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "event-count-92",
+      "pass": true
+    },
+    {
+      "label": "tight-near-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "event-count-93",
+      "pass": true
+    },
+    {
+      "label": "emergency-far-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "event-count-94",
+      "pass": true
+    },
+    {
+      "label": "emergency-near-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "event-count-95",
+      "pass": true
+    },
+    {
+      "label": "return-COMPLETED",
+      "pass": true
+    },
+    {
+      "label": "event-count-96",
+      "pass": true
+    },
+    {
+      "label": "return-positions",
+      "pass": true
+    },
+    {
+      "label": "count-delta",
+      "pass": true
+    },
+    {
+      "label": "empty-queue",
+      "pass": true
+    },
+    {
+      "label": "no-unfinished",
+      "pass": true
+    },
+    {
+      "label": "browser-and-http",
+      "pass": true
+    }
+  ],
+  "plans": [
+    {
+      "scenario": "loose",
+      "worker": "general",
+      "start": 15,
+      "near": 91,
+      "far": 90,
+      "expected": [
+        91,
+        90
+      ],
+      "actual": [
+        91,
+        90
+      ],
+      "pass": true,
+      "steps": [
+        {
+          "id": 91,
+          "finish": "2026-12-26T07:26:51.768878841Z",
+          "slackMinutes": 1794,
+          "travelMinutes": 0
+        },
+        {
+          "id": 90,
+          "finish": "2026-12-26T07:46:51.768878841Z",
+          "slackMinutes": 1414,
+          "travelMinutes": 15
+        }
+      ]
+    },
+    {
+      "scenario": "tight",
+      "worker": "plumber",
+      "start": 15,
+      "near": 93,
+      "far": 92,
+      "expected": [
+        92,
+        93
+      ],
+      "actual": [
+        92,
+        93
+      ],
+      "pass": true,
+      "steps": [
+        {
+          "id": 92,
+          "finish": "2026-12-26T07:31:53.325597108Z",
+          "slackMinutes": 11,
+          "travelMinutes": 5
+        },
+        {
+          "id": 93,
+          "finish": "2026-12-26T07:41:53.325597108Z",
+          "slackMinutes": 399,
+          "travelMinutes": 5
+        }
+      ]
+    },
+    {
+      "scenario": "emergency",
+      "worker": "electrician",
+      "start": 1,
+      "near": 95,
+      "far": 94,
+      "expected": [
+        94,
+        95
+      ],
+      "actual": [
+        94,
+        95
+      ],
+      "pass": true,
+      "steps": [
+        {
+          "id": 94,
+          "finish": "2026-12-26T07:41:53.914877423Z",
+          "slackMinutes": 339,
+          "travelMinutes": 15
+        },
+        {
+          "id": 95,
+          "finish": "2026-12-26T08:01:53.914877423Z",
+          "slackMinutes": 139,
+          "travelMinutes": 15
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "http": {
+    "200": 169,
+    "201": 47,
+    "204": 6,
+    "403": 2,
+    "409": 2
+  },
+  "status": "passed",
+  "stage": "return-and-audit",
+  "startBuildings": {
+    "general": 15,
+    "plumber": 15,
+    "electrician": 1
+  },
+  "race": {
+    "codes": [
+      201,
+      403
+    ],
+    "winner": "plumber"
+  },
+  "endBuildings": {
+    "general": 15,
+    "plumber": 15,
+    "electrician": 1
+  },
+  "finished": "2026-12-26T07:21:54.542Z",
+  "timing": {
+    "measured": 226,
+    "p50": 19,
+    "p95": 36,
+    "max": 114,
+    "postP95": 94,
+    "planP95": 42
+  }
+}
