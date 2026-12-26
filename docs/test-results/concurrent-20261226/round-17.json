@@ -1,0 +1,743 @@
+{
+  "round": 17,
+  "mobile": false,
+  "started": "2026-12-26T13:08:56.518Z",
+  "before": {
+    "COMPLETED": 575,
+    "REJECTED": 17
+  },
+  "items": [
+    {
+      "round": 17,
+      "size": 5,
+      "slot": 16,
+      "owner": 23,
+      "worker": 0,
+      "category": "电气",
+      "building": 3,
+      "room": "200",
+      "minutes": 10,
+      "create": {
+        "start": 89555.72,
+        "code": 201,
+        "ms": 43.84
+      },
+      "review": {
+        "start": 90172.88,
+        "code": 201,
+        "ms": 147.03
+      },
+      "id": 593,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 5,
+      "slot": 17,
+      "owner": 24,
+      "worker": 1,
+      "category": "水务",
+      "building": 4,
+      "room": "301",
+      "minutes": 11,
+      "create": {
+        "start": 89556.15,
+        "code": 201,
+        "ms": 46.22
+      },
+      "review": {
+        "start": 90173.02,
+        "code": 201,
+        "ms": 135.82
+      },
+      "id": 596,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 5,
+      "slot": 18,
+      "owner": 25,
+      "worker": 2,
+      "category": "电气",
+      "building": 5,
+      "room": "402",
+      "minutes": 12,
+      "create": {
+        "start": 89556.27,
+        "code": 201,
+        "ms": 49.95
+      },
+      "review": {
+        "start": 90173.17,
+        "code": 201,
+        "ms": 148.56
+      },
+      "id": 597,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 5,
+      "slot": 19,
+      "owner": 26,
+      "worker": 0,
+      "category": "电气",
+      "building": 6,
+      "room": "103",
+      "minutes": 13,
+      "create": {
+        "start": 89556.33,
+        "code": 201,
+        "ms": 48.88
+      },
+      "review": {
+        "start": 90173.31,
+        "code": 201,
+        "ms": 148.19
+      },
+      "id": 595,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 5,
+      "slot": 20,
+      "owner": 27,
+      "worker": 1,
+      "category": "水务",
+      "building": 7,
+      "room": "204",
+      "minutes": 14,
+      "create": {
+        "start": 89556.44,
+        "code": 201,
+        "ms": 39.93
+      },
+      "review": {
+        "start": 90173.45,
+        "code": 201,
+        "ms": 129.61
+      },
+      "id": 594,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 21,
+      "owner": 28,
+      "worker": 2,
+      "category": "电气",
+      "building": 8,
+      "room": "305",
+      "minutes": 15,
+      "create": {
+        "start": 90171.05,
+        "code": 201,
+        "ms": 128.18
+      },
+      "review": {
+        "start": 90897.52,
+        "code": 201,
+        "ms": 207.51
+      },
+      "id": 602,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 22,
+      "owner": 29,
+      "worker": 0,
+      "category": "电气",
+      "building": 9,
+      "room": "400",
+      "minutes": 16,
+      "create": {
+        "start": 90171.41,
+        "code": 201,
+        "ms": 110.79
+      },
+      "review": {
+        "start": 90897.54,
+        "code": 201,
+        "ms": 220.35
+      },
+      "id": 599,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 23,
+      "owner": 30,
+      "worker": 1,
+      "category": "水务",
+      "building": 10,
+      "room": "101",
+      "minutes": 17,
+      "create": {
+        "start": 90171.6,
+        "code": 201,
+        "ms": 128.39
+      },
+      "review": {
+        "start": 90897.56,
+        "code": 201,
+        "ms": 196.23
+      },
+      "id": 605,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 24,
+      "owner": 31,
+      "worker": 2,
+      "category": "电气",
+      "building": 11,
+      "room": "202",
+      "minutes": 18,
+      "create": {
+        "start": 90171.79,
+        "code": 201,
+        "ms": 120.64
+      },
+      "review": {
+        "start": 90897.58,
+        "code": 201,
+        "ms": 220.02
+      },
+      "id": 600,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 25,
+      "owner": 32,
+      "worker": 0,
+      "category": "电气",
+      "building": 12,
+      "room": "303",
+      "minutes": 19,
+      "create": {
+        "start": 90171.96,
+        "code": 201,
+        "ms": 140.34
+      },
+      "review": {
+        "start": 90897.6,
+        "code": 201,
+        "ms": 205.07
+      },
+      "id": 607,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 26,
+      "owner": 33,
+      "worker": 1,
+      "category": "水务",
+      "building": 13,
+      "room": "404",
+      "minutes": 20,
+      "create": {
+        "start": 90172.15,
+        "code": 201,
+        "ms": 136.45
+      },
+      "review": {
+        "start": 90897.62,
+        "code": 201,
+        "ms": 220.14
+      },
+      "id": 606,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 27,
+      "owner": 34,
+      "worker": 2,
+      "category": "电气",
+      "building": 14,
+      "room": "105",
+      "minutes": 21,
+      "create": {
+        "start": 90172.31,
+        "code": 201,
+        "ms": 63.08
+      },
+      "review": {
+        "start": 90897.66,
+        "code": 201,
+        "ms": 222.45
+      },
+      "id": 598,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 28,
+      "owner": 35,
+      "worker": 0,
+      "category": "电气",
+      "building": 15,
+      "room": "200",
+      "minutes": 22,
+      "create": {
+        "start": 90172.45,
+        "code": 201,
+        "ms": 126.58
+      },
+      "review": {
+        "start": 90897.68,
+        "code": 201,
+        "ms": 188.83
+      },
+      "id": 604,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 29,
+      "owner": 36,
+      "worker": 1,
+      "category": "水务",
+      "building": 1,
+      "room": "301",
+      "minutes": 23,
+      "create": {
+        "start": 90172.59,
+        "code": 201,
+        "ms": 126.57
+      },
+      "review": {
+        "start": 90897.7,
+        "code": 201,
+        "ms": 212.08
+      },
+      "id": 603,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 10,
+      "slot": 0,
+      "owner": 7,
+      "worker": 2,
+      "category": "电气",
+      "building": 2,
+      "room": "402",
+      "minutes": 24,
+      "create": {
+        "start": 90172.74,
+        "code": 201,
+        "ms": 106.33
+      },
+      "review": {
+        "start": 90897.72,
+        "code": 201,
+        "ms": 220.12
+      },
+      "id": 601,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 1,
+      "owner": 8,
+      "worker": 0,
+      "category": "电气",
+      "building": 3,
+      "room": "103",
+      "minutes": 25,
+      "create": {
+        "start": 90897,
+        "code": 201,
+        "ms": 119.8
+      },
+      "review": {
+        "start": 91694.8,
+        "code": 201,
+        "ms": 67.88
+      },
+      "id": 612,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 2,
+      "owner": 9,
+      "worker": 1,
+      "category": "水务",
+      "building": 4,
+      "room": "204",
+      "minutes": 26,
+      "create": {
+        "start": 90897.19,
+        "code": 201,
+        "ms": 184.65
+      },
+      "review": {
+        "start": 91695.13,
+        "code": 201,
+        "ms": 136.56
+      },
+      "id": 622,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 3,
+      "owner": 10,
+      "worker": 2,
+      "category": "电气",
+      "building": 5,
+      "room": "305",
+      "minutes": 27,
+      "create": {
+        "start": 90897.24,
+        "code": 201,
+        "ms": 156.59
+      },
+      "review": {
+        "start": 91695.23,
+        "code": 201,
+        "ms": 143.31
+      },
+      "id": 619,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 4,
+      "owner": 11,
+      "worker": 0,
+      "category": "电气",
+      "building": 6,
+      "room": "400",
+      "minutes": 28,
+      "create": {
+        "start": 90897.27,
+        "code": 201,
+        "ms": 150.55
+      },
+      "review": {
+        "start": 91695.32,
+        "code": 201,
+        "ms": 139.37
+      },
+      "id": 618,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 5,
+      "owner": 12,
+      "worker": 1,
+      "category": "水务",
+      "building": 7,
+      "room": "101",
+      "minutes": 29,
+      "create": {
+        "start": 90897.29,
+        "code": 201,
+        "ms": 89.64
+      },
+      "review": {
+        "start": 91695.4,
+        "code": 201,
+        "ms": 121.78
+      },
+      "id": 609,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 6,
+      "owner": 13,
+      "worker": 2,
+      "category": "电气",
+      "building": 8,
+      "room": "202",
+      "minutes": 30,
+      "create": {
+        "start": 90897.31,
+        "code": 201,
+        "ms": 168.32
+      },
+      "review": {
+        "start": 91695.5,
+        "code": 201,
+        "ms": 122.03
+      },
+      "id": 615,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 7,
+      "owner": 14,
+      "worker": 0,
+      "category": "电气",
+      "building": 9,
+      "room": "303",
+      "minutes": 31,
+      "create": {
+        "start": 90897.34,
+        "code": 201,
+        "ms": 85.21
+      },
+      "review": {
+        "start": 91695.57,
+        "code": 201,
+        "ms": 103.15
+      },
+      "id": 608,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 8,
+      "owner": 15,
+      "worker": 1,
+      "category": "水务",
+      "building": 10,
+      "room": "404",
+      "minutes": 32,
+      "create": {
+        "start": 90897.36,
+        "code": 201,
+        "ms": 143.33
+      },
+      "review": {
+        "start": 91695.65,
+        "code": 201,
+        "ms": 143.02
+      },
+      "id": 616,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 9,
+      "owner": 16,
+      "worker": 2,
+      "category": "电气",
+      "building": 11,
+      "room": "105",
+      "minutes": 33,
+      "create": {
+        "start": 90897.38,
+        "code": 201,
+        "ms": 163.26
+      },
+      "review": {
+        "start": 91695.73,
+        "code": 201,
+        "ms": 128.72
+      },
+      "id": 617,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 10,
+      "owner": 17,
+      "worker": 0,
+      "category": "电气",
+      "building": 12,
+      "room": "200",
+      "minutes": 34,
+      "create": {
+        "start": 90897.4,
+        "code": 201,
+        "ms": 129.82
+      },
+      "review": {
+        "start": 91695.8,
+        "code": 201,
+        "ms": 134.92
+      },
+      "id": 613,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 11,
+      "owner": 18,
+      "worker": 1,
+      "category": "水务",
+      "building": 13,
+      "room": "301",
+      "minutes": 35,
+      "create": {
+        "start": 90897.42,
+        "code": 201,
+        "ms": 169.35
+      },
+      "review": {
+        "start": 91695.88,
+        "code": 201,
+        "ms": 142.9
+      },
+      "id": 621,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 12,
+      "owner": 19,
+      "worker": 2,
+      "category": "电气",
+      "building": 14,
+      "room": "402",
+      "minutes": 36,
+      "create": {
+        "start": 90897.44,
+        "code": 201,
+        "ms": 88.95
+      },
+      "review": {
+        "start": 91695.95,
+        "code": 201,
+        "ms": 120.15
+      },
+      "id": 610,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 13,
+      "owner": 20,
+      "worker": 0,
+      "category": "电气",
+      "building": 1,
+      "room": "103",
+      "minutes": 37,
+      "create": {
+        "start": 90897.46,
+        "code": 201,
+        "ms": 128.6
+      },
+      "review": {
+        "start": 91696.02,
+        "code": 201,
+        "ms": 62.49
+      },
+      "id": 611,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 14,
+      "owner": 21,
+      "worker": 1,
+      "category": "水务",
+      "building": 15,
+      "room": "204",
+      "minutes": 38,
+      "create": {
+        "start": 90897.48,
+        "code": 201,
+        "ms": 140.36
+      },
+      "review": {
+        "start": 91696.09,
+        "code": 201,
+        "ms": 110.15
+      },
+      "id": 614,
+      "final": "COMPLETED"
+    },
+    {
+      "round": 17,
+      "size": 15,
+      "slot": 15,
+      "owner": 22,
+      "worker": 2,
+      "category": "电气",
+      "building": 15,
+      "room": "305",
+      "minutes": 39,
+      "create": {
+        "start": 90897.5,
+        "code": 201,
+        "ms": 167.17
+      },
+      "review": {
+        "start": 91696.16,
+        "code": 201,
+        "ms": 138.02
+      },
+      "id": 620,
+      "final": "COMPLETED"
+    }
+  ],
+  "probes": [
+    {
+      "size": 5,
+      "id": 593,
+      "version": "f40f8b9daa88",
+      "details": 2,
+      "renderCount": 2,
+      "replaced": true,
+      "retained": false,
+      "statsAfterClickMs": 33,
+      "firstFormMs": 21
+    },
+    {
+      "size": 10,
+      "id": 602,
+      "version": "f40f8b9daa88",
+      "details": 2,
+      "renderCount": 2,
+      "replaced": true,
+      "retained": false,
+      "statsAfterClickMs": 23,
+      "firstFormMs": 27
+    },
+    {
+      "size": 15,
+      "id": 612,
+      "version": "f40f8b9daa88",
+      "details": 2,
+      "renderCount": 2,
+      "replaced": true,
+      "retained": false,
+      "statsAfterClickMs": 25,
+      "firstFormMs": 23
+    }
+  ],
+  "status": "complete",
+  "allRecommended": true,
+  "after": {
+    "COMPLETED": 605,
+    "REJECTED": 17
+  },
+  "finished": "2026-12-26T13:09:00.821Z"
+}
