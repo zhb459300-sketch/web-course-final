@@ -10,8 +10,11 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.time.Instant;
 import java.util.*;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
 import javax.imageio.ImageIO;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
@@ -246,6 +249,9 @@ public class RepairController {
     manage.setRetention(actor(r), body.completedDays(), body.rejectedDays());
   }
 
+  // Bound decoded rasters across requests on the 256 MiB deployment.
+  private final Semaphore imageSlots = new Semaphore(2, true);
+
   @PostMapping("/work-orders/{id}/attachments")
   @ResponseStatus(HttpStatus.CREATED)
   public Object upload(
@@ -257,19 +263,41 @@ public class RepairController {
     RepairManage.role(a, "USER", "WORKER");
     if (file.isEmpty() || file.getSize() > 5 * 1024 * 1024)
       throw RepairManage.fail(HttpStatus.BAD_REQUEST, "图片须为 5MB 以内的 PNG/JPEG");
-    // Inspect dimensions before decoding, then re-encode to avoid serving arbitrary uploaded bytes.
+    try {
+      if (!imageSlots.tryAcquire(12, TimeUnit.SECONDS))
+        throw RepairManage.fail(HttpStatus.SERVICE_UNAVAILABLE, "图片处理繁忙，请稍后重试");
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw RepairManage.fail(HttpStatus.SERVICE_UNAVAILABLE, "图片处理已中断，请稍后重试");
+    }
+    try {
+      return storeImage(id, file, a);
+    } finally {
+      imageSlots.release();
+    }
+  }
+
+  private Object storeImage(long id, MultipartFile file, Map<String, Object> actor)
+      throws IOException {
     BufferedImage picture;
-    try (var stream = ImageIO.createImageInputStream(file.getInputStream())) {
+    boolean jpeg;
+    try (var input = file.getInputStream();
+        var stream = ImageIO.createImageInputStream(input)) {
       var readers = ImageIO.getImageReaders(stream);
       if (!readers.hasNext()) throw RepairManage.fail(HttpStatus.BAD_REQUEST, "图片格式无效");
       var reader = readers.next();
       try {
-        reader.setInput(stream);
-        String format = reader.getFormatName();
-        if (!Set.of("JPEG", "JPG", "PNG").contains(format.toUpperCase(Locale.ROOT))
-            || (long) reader.getWidth(0) * reader.getHeight(0) > 16000000)
+        reader.setInput(stream, true, true);
+        String format = reader.getFormatName().toUpperCase(Locale.ROOT);
+        jpeg = format.equals("JPEG") || format.equals("JPG");
+        long pixels = (long) reader.getWidth(0) * reader.getHeight(0);
+        if ((!jpeg && !format.equals("PNG")) || pixels > 16_000_000)
           throw RepairManage.fail(HttpStatus.BAD_REQUEST, "仅支持不超过 1600 万像素的 PNG/JPEG");
-        picture = reader.read(0);
+        var params = reader.getDefaultReadParam();
+        if (pixels > 4_000_000) params.setSourceSubsampling(2, 2, 0, 0);
+        picture = reader.read(0, params);
+      } catch (IOException | IllegalArgumentException e) {
+        throw RepairManage.fail(HttpStatus.BAD_REQUEST, "图片不完整或无法读取，请重新选择");
       } finally {
         reader.dispose();
       }
@@ -277,27 +305,31 @@ public class RepairController {
     String key = UUID.randomUUID().toString();
     Path dir = Path.of(uploadDir).toAbsolutePath().normalize();
     Files.createDirectories(dir);
-    Path target = dir.resolve(key + ".png");
-    ImageIO.write(picture, "png", target.toFile());
+    Path target = dir.resolve(key + (jpeg ? ".jpg" : ".png"));
+    boolean saved = false;
     try {
-      manage.attachment(id, a, key, "image/png");
-    } catch (RuntimeException e) {
-      Files.deleteIfExists(target);
-      throw e;
+      if (!ImageIO.write(picture, jpeg ? "jpeg" : "png", target.toFile()))
+        throw RepairManage.fail(HttpStatus.BAD_REQUEST, "无法保存该照片，请更换图片");
+      manage.attachment(id, actor, key, jpeg ? "image/jpeg" : "image/png");
+      saved = true;
+      return Map.of("id", key);
+    } finally {
+      if (!saved) Files.deleteIfExists(target);
     }
-    return Map.of("id", key);
   }
 
   @GetMapping("/attachments/{id}")
-  public ResponseEntity<byte[]> image(@PathVariable String id, HttpServletRequest r)
+  public ResponseEntity<FileSystemResource> image(@PathVariable String id, HttpServletRequest r)
       throws IOException {
-    manage.attachment(id, actor(r));
+    boolean jpeg = "image/jpeg".equals(manage.attachment(id, actor(r)).get("content_type"));
     if (!id.matches("[a-f0-9-]{36}")) throw RepairManage.fail(HttpStatus.NOT_FOUND, "图片不存在");
+    Path path = Path.of(uploadDir).resolve(id + (jpeg ? ".jpg" : ".png"));
+    if (!Files.isRegularFile(path)) throw RepairManage.fail(HttpStatus.NOT_FOUND, "图片不存在");
     return ResponseEntity.ok()
         .header("Cache-Control", "private, no-store")
         .header("X-Content-Type-Options", "nosniff")
-        .contentType(MediaType.IMAGE_PNG)
-        .body(Files.readAllBytes(Path.of(uploadDir).resolve(id + ".png")));
+        .contentType(jpeg ? MediaType.IMAGE_JPEG : MediaType.IMAGE_PNG)
+        .body(new FileSystemResource(path));
   }
 
   @RestControllerAdvice

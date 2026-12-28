@@ -494,13 +494,26 @@ async function detail(id, reveal = false) {
   const pf = document.querySelector("#photo-form");
   if (pf)
     pf.onsubmit = safe(async (e) => {
-      await api(
+      const input = pf.elements.namedItem("file");
+      const file = input.files[0];
+      const uploaded = await api(
         `/work-orders/${id}/attachments`,
         "POST",
-        new FormData(e.target),
+        new FormData(pf),
       );
       toast("图片已上传");
-      if (selected === id) await detail(id);
+      // Keep notes, focus and any newly chosen file intact while a photo is in flight.
+      if (selected !== id || !pf.isConnected) return;
+      const link = document.createElement("a");
+      link.href = "/api/v1/attachments/" + encodeURIComponent(uploaded.id);
+      link.target = "_blank";
+      link.rel = "noopener";
+      const image = document.createElement("img");
+      image.src = link.href;
+      image.alt = "工单现场图片";
+      link.append(image);
+      panel.querySelector(".photos").append(link);
+      if (input.files[0] === file) pf.reset();
     });
 }
 function localTime(d) {
