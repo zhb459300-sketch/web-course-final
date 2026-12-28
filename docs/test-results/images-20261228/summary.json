@@ -1,0 +1,1264 @@
+{
+  "runs": [
+    {
+      "sha256": "df0f7e7120edd727d75960e8f776bc2d6b3a8b1211d6659c1d07c9964a1d7003",
+      "samples": {
+        "heapMiB": {
+          "n": 66,
+          "p50": 86.7,
+          "p95": 139.8,
+          "max": 141.8
+        },
+        "rssMiB": {
+          "n": 66,
+          "p50": 498,
+          "p95": 530,
+          "max": 532
+        },
+        "cpuPctOfTwoCores": {
+          "n": 66,
+          "p50": 46.8,
+          "p95": 51.55,
+          "max": 81.85
+        },
+        "pagefileGrowthMiB": 240,
+        "minAvailableMiB": 2514,
+        "statisticsMs": {
+          "n": 66,
+          "p50": 0.0,
+          "p95": 16.0,
+          "max": 16.0
+        },
+        "statisticsHTTP": {
+          "200": 66
+        },
+        "gcSecondsLast": 0.166,
+        "fullGCLast": 1
+      },
+      "pictures": {
+        "jpg-0.0976562": {
+          "ms": {
+            "n": 10,
+            "p50": 94.0,
+            "p95": 203.0,
+            "max": 203.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 103456,
+          "outputBytes": 900887
+        },
+        "jpg-0.488281": {
+          "ms": {
+            "n": 10,
+            "p50": 203.0,
+            "p95": 219.0,
+            "max": 219.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 510854,
+          "outputBytes": 2699956
+        },
+        "jpg-1": {
+          "ms": {
+            "n": 10,
+            "p50": 422.0,
+            "p95": 531.0,
+            "max": 531.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 1042550,
+          "outputBytes": 6079068
+        },
+        "jpg-2": {
+          "ms": {
+            "n": 10,
+            "p50": 735.0,
+            "p95": 781.0,
+            "max": 781.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 2108528,
+          "outputBytes": 10793321
+        },
+        "jpg-3": {
+          "ms": {
+            "n": 10,
+            "p50": 2171.0,
+            "p95": 2281.0,
+            "max": 2281.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 3189015,
+          "outputBytes": 34952796
+        },
+        "jpg-4": {
+          "ms": {
+            "n": 9,
+            "p50": 2312.0,
+            "p95": 2453.0,
+            "max": 2453.0
+          },
+          "status": {
+            "201": 9
+          },
+          "inputBytes": 4218765,
+          "outputBytes": 35756661
+        }
+      },
+      "serialDecoded": 58,
+      "batches": 0
+    },
+    {
+      "sha256": "df0f7e7120edd727d75960e8f776bc2d6b3a8b1211d6659c1d07c9964a1d7003",
+      "samples": {
+        "heapMiB": {
+          "n": 5,
+          "p50": 31.0,
+          "p95": 77.6,
+          "max": 77.6
+        },
+        "rssMiB": {
+          "n": 5,
+          "p50": 275,
+          "p95": 277,
+          "max": 277
+        },
+        "cpuPctOfTwoCores": {
+          "n": 5,
+          "p50": 42.2,
+          "p95": 85.95,
+          "max": 85.95
+        },
+        "pagefileGrowthMiB": 0,
+        "minAvailableMiB": 2713,
+        "statisticsMs": {
+          "n": 5,
+          "p50": 16.0,
+          "p95": 16.0,
+          "max": 16.0
+        },
+        "statisticsHTTP": {
+          "200": 5
+        },
+        "gcSecondsLast": 0.079,
+        "fullGCLast": 0
+      },
+      "cases": {
+        "16MP": [
+          201,
+          [
+            4000,
+            4000
+          ]
+        ],
+        "over16MP": [
+          400,
+          null
+        ],
+        "portrait": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "gif": [
+          400,
+          null
+        ],
+        "empty": [
+          400,
+          null
+        ],
+        "unreadable": [
+          400,
+          null
+        ],
+        "interrupted-png": [
+          500,
+          null
+        ],
+        "5MiB": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "over5MiB": [
+          413,
+          null
+        ]
+      },
+      "workflow": {
+        "sec": 6.016,
+        "archived": 2
+      },
+      "audit": {
+        "sec": 6.078,
+        "files": 7,
+        "rows": 7,
+        "missing": 0,
+        "extra": 0,
+        "wrong": 0,
+        "accepted": 7,
+        "bytes": 3076025
+      },
+      "restore": {
+        "sec": 6.781,
+        "verified": 7
+      },
+      "pictures": {
+        "building": {
+          "ms": {
+            "n": 1,
+            "p50": 329.0,
+            "p95": 329.0,
+            "max": 329.0
+          },
+          "status": {
+            "201": 1
+          },
+          "inputBytes": 414480,
+          "outputBytes": 166472
+        }
+      },
+      "serialDecoded": 0,
+      "batches": 0
+    },
+    {
+      "sha256": "df0f7e7120edd727d75960e8f776bc2d6b3a8b1211d6659c1d07c9964a1d7003",
+      "samples": {
+        "heapMiB": {
+          "n": 18,
+          "p50": 35.7,
+          "p95": 69.5,
+          "max": 69.5
+        },
+        "rssMiB": {
+          "n": 18,
+          "p50": 221,
+          "p95": 259,
+          "max": 259
+        },
+        "cpuPctOfTwoCores": {
+          "n": 18,
+          "p50": 14.05,
+          "p95": 79.4,
+          "max": 79.4
+        },
+        "pagefileGrowthMiB": 66,
+        "minAvailableMiB": 1848,
+        "statisticsMs": {
+          "n": 18,
+          "p50": 0.0,
+          "p95": 16.0,
+          "max": 16.0
+        },
+        "statisticsHTTP": {
+          "200": 18
+        },
+        "gcSecondsLast": 0.104,
+        "fullGCLast": 0
+      },
+      "cases": {
+        "16MP": [
+          201,
+          [
+            4000,
+            4000
+          ]
+        ],
+        "over16MP": [
+          400,
+          null
+        ],
+        "portrait": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "gif": [
+          400,
+          null
+        ],
+        "empty": [
+          400,
+          null
+        ],
+        "unreadable": [
+          400,
+          null
+        ],
+        "interrupted-png": [
+          500,
+          null
+        ],
+        "5MiB": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "over5MiB": [
+          413,
+          null
+        ]
+      },
+      "workflow": {
+        "sec": 7.547,
+        "archived": 2
+      },
+      "audit": {
+        "sec": 18.594,
+        "files": 13,
+        "rows": 13,
+        "missing": 0,
+        "extra": 0,
+        "wrong": 0,
+        "accepted": 13,
+        "bytes": 8481347
+      },
+      "pictures": {
+        "building": {
+          "ms": {
+            "n": 1,
+            "p50": 407.0,
+            "p95": 407.0,
+            "max": 407.0
+          },
+          "status": {
+            "201": 1
+          },
+          "inputBytes": 414480,
+          "outputBytes": 166472
+        }
+      },
+      "serialDecoded": 0,
+      "browser": [
+        {
+          "width": 1366,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": false,
+          "confirmDraft": false,
+          "offlineRetry": true,
+          "complete": true
+        },
+        {
+          "width": 390,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": false,
+          "confirmDraft": false,
+          "offlineRetry": true,
+          "complete": true
+        }
+      ],
+      "batches": 0
+    },
+    {
+      "sha256": "584802efe3311b6197e33ee3209f200eadee4363216b99d93e2d7ee765a63b3a",
+      "samples": {
+        "heapMiB": {
+          "n": 16,
+          "p50": 45.2,
+          "p95": 100.9,
+          "max": 100.9
+        },
+        "rssMiB": {
+          "n": 16,
+          "p50": 279,
+          "p95": 285,
+          "max": 285
+        },
+        "cpuPctOfTwoCores": {
+          "n": 16,
+          "p50": 18.55,
+          "p95": 78.5,
+          "max": 78.5
+        },
+        "pagefileGrowthMiB": 0,
+        "minAvailableMiB": 1757,
+        "statisticsMs": {
+          "n": 16,
+          "p50": 16.0,
+          "p95": 31.0,
+          "max": 31.0
+        },
+        "statisticsHTTP": {
+          "200": 16
+        },
+        "gcSecondsLast": 0.085,
+        "fullGCLast": 0
+      },
+      "cases": {
+        "16MP": [
+          201,
+          [
+            2000,
+            2000
+          ]
+        ],
+        "over16MP": [
+          400,
+          null
+        ],
+        "portrait": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "gif": [
+          400,
+          null
+        ],
+        "empty": [
+          400,
+          null
+        ],
+        "unreadable": [
+          400,
+          null
+        ],
+        "interrupted-png": [
+          400,
+          null
+        ],
+        "5MiB": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "over5MiB": [
+          413,
+          null
+        ]
+      },
+      "workflow": {
+        "sec": 7.735,
+        "archived": 2
+      },
+      "audit": {
+        "sec": 17.61,
+        "files": 13,
+        "rows": 13,
+        "missing": 0,
+        "extra": 0,
+        "wrong": 0,
+        "accepted": 13,
+        "bytes": 2508271
+      },
+      "restore": {
+        "sec": 18.485,
+        "verified": 13
+      },
+      "pictures": {
+        "building": {
+          "ms": {
+            "n": 1,
+            "p50": 219.0,
+            "p95": 219.0,
+            "max": 219.0
+          },
+          "status": {
+            "201": 1
+          },
+          "inputBytes": 414480,
+          "outputBytes": 142402
+        }
+      },
+      "serialDecoded": 0,
+      "browser": [
+        {
+          "width": 1366,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": true,
+          "confirmDraft": true,
+          "offlineRetry": true,
+          "complete": true
+        },
+        {
+          "width": 390,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": true,
+          "confirmDraft": true,
+          "offlineRetry": true,
+          "complete": true
+        }
+      ],
+      "batches": 0
+    },
+    {
+      "sha256": "584802efe3311b6197e33ee3209f200eadee4363216b99d93e2d7ee765a63b3a",
+      "samples": {
+        "heapMiB": {
+          "n": 120,
+          "p50": 45.4,
+          "p95": 63.5,
+          "max": 101.5
+        },
+        "rssMiB": {
+          "n": 120,
+          "p50": 220,
+          "p95": 233,
+          "max": 279
+        },
+        "cpuPctOfTwoCores": {
+          "n": 120,
+          "p50": 43.9,
+          "p95": 95.45,
+          "max": 110.45
+        },
+        "pagefileGrowthMiB": 332,
+        "minAvailableMiB": 1660,
+        "statisticsMs": {
+          "n": 120,
+          "p50": 15.0,
+          "p95": 16.0,
+          "max": 31.0
+        },
+        "statisticsHTTP": {
+          "200": 120
+        },
+        "gcSecondsLast": 0.374,
+        "fullGCLast": 0
+      },
+      "cases": {
+        "16MP": [
+          201,
+          [
+            2000,
+            2000
+          ]
+        ],
+        "over16MP": [
+          400,
+          null
+        ],
+        "portrait": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "gif": [
+          400,
+          null
+        ],
+        "empty": [
+          400,
+          null
+        ],
+        "unreadable": [
+          400,
+          null
+        ],
+        "interrupted-png": [
+          400,
+          null
+        ],
+        "5MiB": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "over5MiB": [
+          413,
+          null
+        ]
+      },
+      "workflow": {
+        "sec": 39.969,
+        "archived": 2
+      },
+      "loadEnd": {
+        "sec": 120.641,
+        "stop": [
+          "swap"
+        ]
+      },
+      "audit": {
+        "sec": 120.797,
+        "files": 302,
+        "rows": 302,
+        "missing": 0,
+        "extra": 0,
+        "wrong": 0,
+        "accepted": 302,
+        "bytes": 442730345
+      },
+      "restore": {
+        "sec": 131.406,
+        "verified": 302
+      },
+      "pictures": {
+        "jpg-0.0976562": {
+          "ms": {
+            "n": 10,
+            "p50": 47.0,
+            "p95": 109.0,
+            "max": 109.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 103456,
+          "outputBytes": 155971
+        },
+        "jpg-0.488281": {
+          "ms": {
+            "n": 10,
+            "p50": 94.0,
+            "p95": 110.0,
+            "max": 110.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 510854,
+          "outputBytes": 510621
+        },
+        "jpg-1": {
+          "ms": {
+            "n": 10,
+            "p50": 156.0,
+            "p95": 172.0,
+            "max": 172.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 1042550,
+          "outputBytes": 1095430
+        },
+        "jpg-2": {
+          "ms": {
+            "n": 10,
+            "p50": 266.0,
+            "p95": 282.0,
+            "max": 282.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 2108528,
+          "outputBytes": 2035168
+        },
+        "jpg-3": {
+          "ms": {
+            "n": 10,
+            "p50": 328.0,
+            "p95": 359.0,
+            "max": 359.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 3189015,
+          "outputBytes": 1554740
+        },
+        "jpg-4": {
+          "ms": {
+            "n": 10,
+            "p50": 375.0,
+            "p95": 437.0,
+            "max": 437.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 4218765,
+          "outputBytes": 1600322
+        },
+        "jpg-4.9": {
+          "ms": {
+            "n": 10,
+            "p50": 469.0,
+            "p95": 500.0,
+            "max": 500.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 5125451,
+          "outputBytes": 2083334
+        },
+        "png-1": {
+          "ms": {
+            "n": 10,
+            "p50": 172.0,
+            "p95": 204.0,
+            "max": 204.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 1052581,
+          "outputBytes": 1052317
+        },
+        "png-3": {
+          "ms": {
+            "n": 10,
+            "p50": 469.0,
+            "p95": 578.0,
+            "max": 578.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 3154365,
+          "outputBytes": 3152729
+        },
+        "png-4.9": {
+          "ms": {
+            "n": 10,
+            "p50": 688.0,
+            "p95": 750.0,
+            "max": 750.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 5155344,
+          "outputBytes": 5150828
+        },
+        "building": {
+          "ms": {
+            "n": 1,
+            "p50": 141.0,
+            "p95": 141.0,
+            "max": 141.0
+          },
+          "status": {
+            "201": 1
+          },
+          "inputBytes": 414480,
+          "outputBytes": 142402
+        }
+      },
+      "serialDecoded": 100,
+      "batches": 39
+    },
+    {
+      "sha256": "584802efe3311b6197e33ee3209f200eadee4363216b99d93e2d7ee765a63b3a",
+      "samples": {
+        "heapMiB": {
+          "n": 452,
+          "p50": 61.5,
+          "p95": 126.6,
+          "max": 140.0
+        },
+        "rssMiB": {
+          "n": 452,
+          "p50": 285,
+          "p95": 299,
+          "max": 312
+        },
+        "cpuPctOfTwoCores": {
+          "n": 452,
+          "p50": 74.25,
+          "p95": 99.3,
+          "max": 126.9
+        },
+        "pagefileGrowthMiB": 29,
+        "minAvailableMiB": 1900,
+        "statisticsMs": {
+          "n": 452,
+          "p50": 15.0,
+          "p95": 16.0,
+          "max": 141.0
+        },
+        "statisticsHTTP": {
+          "200": 452
+        },
+        "gcSecondsLast": 2.45,
+        "fullGCLast": 0
+      },
+      "workflow": {
+        "sec": 5.328,
+        "archived": 2
+      },
+      "loadStart": {
+        "sec": 5.344,
+        "skipped": 39
+      },
+      "loadEnd": {
+        "sec": 454.859,
+        "stop": []
+      },
+      "audit": {
+        "sec": 455.172,
+        "files": 1608,
+        "rows": 1608,
+        "missing": 0,
+        "extra": 0,
+        "wrong": 0,
+        "accepted": 1608,
+        "bytes": 2584223359
+      },
+      "restore": {
+        "sec": 513.547,
+        "verified": 1608
+      },
+      "batches": 141
+    },
+    {
+      "sha256": "df0f7e7120edd727d75960e8f776bc2d6b3a8b1211d6659c1d07c9964a1d7003",
+      "samples": {
+        "heapMiB": {
+          "n": 16,
+          "p50": 47.1,
+          "p95": 103.1,
+          "max": 103.1
+        },
+        "rssMiB": {
+          "n": 16,
+          "p50": 229,
+          "p95": 268,
+          "max": 268
+        },
+        "cpuPctOfTwoCores": {
+          "n": 16,
+          "p50": 15.9,
+          "p95": 65.6,
+          "max": 65.6
+        },
+        "pagefileGrowthMiB": 138,
+        "minAvailableMiB": 1650,
+        "statisticsMs": {
+          "n": 16,
+          "p50": 15.0,
+          "p95": 31.0,
+          "max": 31.0
+        },
+        "statisticsHTTP": {
+          "200": 16
+        },
+        "gcSecondsLast": 0.109,
+        "fullGCLast": 0
+      },
+      "cases": {
+        "16MP": [
+          201,
+          [
+            4000,
+            4000
+          ]
+        ],
+        "over16MP": [
+          400,
+          null
+        ],
+        "portrait": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "gif": [
+          400,
+          null
+        ],
+        "heic": [
+          400,
+          null
+        ],
+        "empty": [
+          400,
+          null
+        ],
+        "unreadable": [
+          400,
+          null
+        ],
+        "interrupted-png": [
+          500,
+          null
+        ],
+        "5MiB": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "over5MiB": [
+          413,
+          null
+        ]
+      },
+      "workflow": {
+        "sec": 6.984,
+        "archived": 2
+      },
+      "audit": {
+        "sec": 17.187,
+        "files": 13,
+        "rows": 13,
+        "missing": 0,
+        "extra": 0,
+        "wrong": 0,
+        "accepted": 13,
+        "bytes": 8481347
+      },
+      "restore": {
+        "sec": 18.062,
+        "verified": 13
+      },
+      "pictures": {
+        "building": {
+          "ms": {
+            "n": 1,
+            "p50": 359.0,
+            "p95": 359.0,
+            "max": 359.0
+          },
+          "status": {
+            "201": 1
+          },
+          "inputBytes": 414480,
+          "outputBytes": 166472
+        }
+      },
+      "serialDecoded": 0,
+      "browser": [
+        {
+          "width": 1366,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": false,
+          "confirmDraft": false,
+          "offlineRetry": true,
+          "complete": true
+        },
+        {
+          "width": 390,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": false,
+          "confirmDraft": false,
+          "offlineRetry": true,
+          "complete": true
+        }
+      ],
+      "batches": 0
+    },
+    {
+      "sha256": "584802efe3311b6197e33ee3209f200eadee4363216b99d93e2d7ee765a63b3a",
+      "samples": {
+        "heapMiB": {
+          "n": 15,
+          "p50": 56.7,
+          "p95": 105.7,
+          "max": 105.7
+        },
+        "rssMiB": {
+          "n": 15,
+          "p50": 280,
+          "p95": 288,
+          "max": 288
+        },
+        "cpuPctOfTwoCores": {
+          "n": 15,
+          "p50": 18.65,
+          "p95": 62.1,
+          "max": 62.1
+        },
+        "pagefileGrowthMiB": 20,
+        "minAvailableMiB": 1701,
+        "statisticsMs": {
+          "n": 15,
+          "p50": 16.0,
+          "p95": 31.0,
+          "max": 31.0
+        },
+        "statisticsHTTP": {
+          "200": 15
+        },
+        "gcSecondsLast": 0.083,
+        "fullGCLast": 0
+      },
+      "cases": {
+        "16MP": [
+          201,
+          [
+            2000,
+            2000
+          ]
+        ],
+        "over16MP": [
+          400,
+          null
+        ],
+        "portrait": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "gif": [
+          400,
+          null
+        ],
+        "heic": [
+          400,
+          null
+        ],
+        "empty": [
+          400,
+          null
+        ],
+        "unreadable": [
+          400,
+          null
+        ],
+        "interrupted-png": [
+          400,
+          null
+        ],
+        "5MiB": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "over5MiB": [
+          413,
+          null
+        ]
+      },
+      "workflow": {
+        "sec": 5.985,
+        "archived": 2
+      },
+      "audit": {
+        "sec": 16.297,
+        "files": 13,
+        "rows": 13,
+        "missing": 0,
+        "extra": 0,
+        "wrong": 0,
+        "accepted": 13,
+        "bytes": 2508271
+      },
+      "restore": {
+        "sec": 17.61,
+        "verified": 13
+      },
+      "pictures": {
+        "building": {
+          "ms": {
+            "n": 1,
+            "p50": 141.0,
+            "p95": 141.0,
+            "max": 141.0
+          },
+          "status": {
+            "201": 1
+          },
+          "inputBytes": 414480,
+          "outputBytes": 142402
+        }
+      },
+      "serialDecoded": 0,
+      "browser": [
+        {
+          "width": 1366,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": true,
+          "confirmDraft": true,
+          "offlineRetry": true,
+          "complete": true
+        },
+        {
+          "width": 390,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": true,
+          "confirmDraft": true,
+          "offlineRetry": true,
+          "complete": true
+        }
+      ],
+      "batches": 0
+    }
+  ],
+  "load": {
+    "5/jpg-1": {
+      "ms": {
+        "n": 100,
+        "p50": 312.0,
+        "p95": 640.0,
+        "max": 781.0
+      },
+      "status": {
+        "201": 100
+      },
+      "inputBytes": 1042550,
+      "outputBytes": 1095430
+    },
+    "5/jpg-3": {
+      "ms": {
+        "n": 100,
+        "p50": 907.0,
+        "p95": 1625.0,
+        "max": 1922.0
+      },
+      "status": {
+        "201": 100
+      },
+      "inputBytes": 3189015,
+      "outputBytes": 1554740
+    },
+    "5/jpg-4.9": {
+      "ms": {
+        "n": 100,
+        "p50": 1203.0,
+        "p95": 1859.0,
+        "max": 2062.0
+      },
+      "status": {
+        "201": 100
+      },
+      "inputBytes": 5125451,
+      "outputBytes": 2083334
+    },
+    "10/jpg-1": {
+      "ms": {
+        "n": 200,
+        "p50": 593.0,
+        "p95": 1000.0,
+        "max": 1125.0
+      },
+      "status": {
+        "201": 200
+      },
+      "inputBytes": 1042550,
+      "outputBytes": 1095430
+    },
+    "10/jpg-3": {
+      "ms": {
+        "n": 200,
+        "p50": 1062.0,
+        "p95": 1735.0,
+        "max": 1844.0
+      },
+      "status": {
+        "201": 200
+      },
+      "inputBytes": 3189015,
+      "outputBytes": 1554740
+    },
+    "10/jpg-4.9": {
+      "ms": {
+        "n": 200,
+        "p50": 1484.0,
+        "p95": 2438.0,
+        "max": 2484.0
+      },
+      "status": {
+        "201": 200
+      },
+      "inputBytes": 5125451,
+      "outputBytes": 2083334
+    },
+    "15/jpg-1": {
+      "ms": {
+        "n": 300,
+        "p50": 672.0,
+        "p95": 1235.0,
+        "max": 1344.0
+      },
+      "status": {
+        "201": 300
+      },
+      "inputBytes": 1042550,
+      "outputBytes": 1095430
+    },
+    "15/jpg-3": {
+      "ms": {
+        "n": 300,
+        "p50": 1437.0,
+        "p95": 2735.0,
+        "max": 5516.0
+      },
+      "status": {
+        "201": 300
+      },
+      "inputBytes": 3189015,
+      "outputBytes": 1554740
+    },
+    "15/jpg-4.9": {
+      "ms": {
+        "n": 300,
+        "p50": 2031.0,
+        "p95": 3860.0,
+        "max": 3953.0
+      },
+      "status": {
+        "201": 300
+      },
+      "inputBytes": 5125451,
+      "outputBytes": 2083334
+    }
+  }
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="510" viewBox="0 0 930 510" role="img" aria-labelledby="title"><title id="title">试验版并发上传耗时 P95，精确数据见下表</title>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="930" height="510" fill="#f7fafc" rx="20"/>
+<rect x="563" y="36" width="14" height="14" fill="#2462bd" rx="3"/>
+<rect x="672" y="36" width="14" height="14" fill="#008575" rx="3"/>
+<rect x="781" y="36" width="14" height="14" fill="#a45318" rx="3"/>
+<rect x="133" y="102" width="1" height="350" fill="#d6e0ec" rx="0"/>
+<rect x="302" y="102" width="1" height="350" fill="#d6e0ec" rx="0"/>
+<rect x="470" y="102" width="1" height="350" fill="#d6e0ec" rx="0"/>
+<rect x="639" y="102" width="1" height="350" fill="#d6e0ec" rx="0"/>
+<rect x="807" y="102" width="1" height="350" fill="#d6e0ec" rx="0"/>
+<rect x="133" y="111" width="108" height="23" fill="#2462bd" rx="4"/>
+<rect x="133" y="143" width="274" height="23" fill="#008575" rx="4"/>
+<rect x="133" y="175" width="313" height="23" fill="#a45318" rx="4"/>
+<rect x="133" y="232" width="169" height="23" fill="#2462bd" rx="4"/>
+<rect x="133" y="264" width="292" height="23" fill="#008575" rx="4"/>
+<rect x="133" y="296" width="411" height="23" fill="#a45318" rx="4"/>
+<rect x="133" y="353" width="208" height="23" fill="#2462bd" rx="4"/>
+<rect x="133" y="385" width="461" height="23" fill="#008575" rx="4"/>
+<rect x="133" y="417" width="650" height="23" fill="#a45318" rx="4"/>
+<text x="34" y="48" font-weight="700" font-size="26" fill="#192f4a" text-anchor="start">并发人数与图片上传耗时</text>
+<text x="34" y="81" font-weight="400" font-size="16" fill="#4f6780" text-anchor="start">试验版 · 本地 JPEG 上传 · 各组 20 批 · P95（秒）</text>
+<text x="584" y="50" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">1 MiB</text>
+<text x="693" y="50" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">3 MiB</text>
+<text x="802" y="50" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">4.9 MiB</text>
+<text x="133" y="481" font-weight="500" font-size="15" fill="#566a80" text-anchor="middle">0 s</text>
+<text x="302" y="481" font-weight="500" font-size="15" fill="#566a80" text-anchor="middle">1 s</text>
+<text x="470" y="481" font-weight="500" font-size="15" fill="#566a80" text-anchor="middle">2 s</text>
+<text x="639" y="481" font-weight="500" font-size="15" fill="#566a80" text-anchor="middle">3 s</text>
+<text x="807" y="481" font-weight="500" font-size="15" fill="#566a80" text-anchor="middle">4 s</text>
+<text x="36" y="163" font-weight="600" font-size="20" fill="#192f4a" text-anchor="start">5 人</text>
+<text x="251" y="129" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">0.64</text>
+<text x="417" y="161" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">1.63</text>
+<text x="456" y="193" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">1.86</text>
+<text x="36" y="284" font-weight="600" font-size="20" fill="#192f4a" text-anchor="start">10 人</text>
+<text x="312" y="250" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">1.00</text>
+<text x="435" y="282" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">1.74</text>
+<text x="554" y="314" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">2.44</text>
+<text x="36" y="405" font-weight="600" font-size="20" fill="#192f4a" text-anchor="start">15 人</text>
+<text x="351" y="371" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">1.24</text>
+<text x="604" y="403" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">2.74</text>
+<text x="793" y="435" font-weight="600" font-size="16" fill="#192f4a" text-anchor="start">3.86</text>
+</g></svg>
