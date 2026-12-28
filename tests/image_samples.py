@@ -85,10 +85,35 @@ def boundaries():
 
 
 if __name__ == "__main__":
-    import sys
+    import argparse
 
-    folder = Path(sys.argv[1])
-    folder.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument(
+        "--clean",
+        action="store_true",
+        help="Remove only byte-identical generated samples",
+    )
+    args = parser.parse_args()
+    folder = args.folder
+    if not args.clean:
+        folder.mkdir(exist_ok=True)
+    removed = 0
     for name, data in samples():
+        path = folder / name
+        if args.clean:
+            if (
+                not path.is_symlink()
+                and path.is_file()
+                and path.stat().st_size == len(data)
+                and path.read_bytes() == data
+            ):
+                path.unlink()
+                removed += len(data)
+            continue
         print(name, len(data), flush=True)
-        (folder / name).write_bytes(data)
+        if not path.exists() or path.is_symlink() or path.read_bytes() != data:
+            with path.open("xb") as output:
+                output.write(data)
+    if args.clean:
+        print("Removed generated sample bytes:", removed)

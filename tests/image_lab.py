@@ -24,7 +24,22 @@ from PIL import Image
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("result_dir", type=Path, help="New local results folder")
 parser.add_argument(
-    "fixtures", type=Path, help="Directory produced by image_samples.py"
+    "fixtures",
+    type=Path,
+    nargs="?",
+    help="Optional sample directory. Default: generate in memory.",
+)
+parser.add_argument(
+    "--release",
+    action="store_true",
+    help="Check orientation, progress UI and production image settings",
+)
+parser.add_argument(
+    "--rounds",
+    type=int,
+    default=20,
+    choices=range(1, 21),
+    help="Batches per size and concurrency",
 )
 parser.add_argument(
     "--candidate",
@@ -47,6 +62,8 @@ mode.add_argument(
     "--load-only", action="store_true", help="Skip serial and boundary scenarios"
 )
 args = parser.parse_args()
+if args.release:
+    args.candidate = True
 if args.load_only and not args.candidate:
     parser.error("Load batches are only enabled for the candidate build")
 if not __debug__:
@@ -361,19 +378,24 @@ with (
                     assert image.size == expected
                 return image.size
 
-    from image_samples import SAMPLES
+    from image_samples import SAMPLES, samples
 
-    fixtures_map = {
-        f"{ext}-{size:g}": (fixtures / f"{ext}-{size:g}").read_bytes()
-        for ext, _, _, size in SAMPLES
-    }
+    fixtures_map = (
+        dict(samples())
+        if fixtures is None
+        else {
+            f"{ext}-{size:g}": (fixtures / f"{ext}-{size:g}").read_bytes()
+            for ext, _, _, size in SAMPLES
+        }
+    )
     phase = "serial"
     if not args.functional and not args.load_only:
         for label, data in fixtures_map.items():
             if halt:
                 break
             expected = Image.open(BytesIO(data)).size
-            if args.candidate and expected[0] * expected[1] > 4_000_000:
+            limit = 6_000_000 if args.release and label.startswith("jpg") else 4_000_000
+            if args.candidate and expected[0] * expected[1] > limit:
                 expected = tuple((x + 1) // 2 for x in expected)
             for i in range(10):
                 if halt:
@@ -401,6 +423,13 @@ with (
             print(label, code, shape)
             if label == "portrait" and shape != (180, 320):
                 print("WARN: EXIF orientation not preserved")
+                if args.release:
+                    halt.append("wrong EXIF orientation")
+            if args.release and label == "portrait" and key:
+                with Image.open(uploads / (key + ".jpg")) as photo:
+                    assert not photo.getexif()
+                    assert photo.getpixel((150, 25))[0] > 200
+                    assert photo.getpixel((25, 25))[0] < 60
             if code != expected:
                 print("WARN: unexpected HTTP status", label, "expected", expected)
                 if args.candidate:
@@ -517,12 +546,12 @@ with (
                 halt.append("JVM failure")
 
         done = int(os.environ.get("IMAGE_SKIP_BATCHES", "0"))
-        assert 0 <= done < 180
+        assert 0 <= done < 9 * args.rounds
         if not args.functional:
             emit("loadStart", skipped=done)
             for n in (5, 10, 15):
                 for label in ("jpg-1", "jpg-3", "jpg-4.9"):
-                    for i in range(1, 21):
+                    for i in range(1, args.rounds + 1):
                         if halt:
                             break
                         if done:
@@ -608,6 +637,7 @@ with (
         assert not (missing or extra or wrong) and len(accepted) == len(db)
 
     def run_ui():
+        env["CHECK_UPLOAD_PROGRESS"] = "1" if args.release else "0"
         fixture = d / "synthetic.jpg"
         fixture.write_bytes(fixtures_map["jpg-0.0976562"])
         env.update(IMAGE_FIXTURE=str(fixture), IMAGE_OUTPUT=str(out / "ui.json"))

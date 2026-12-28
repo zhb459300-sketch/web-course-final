@@ -12,6 +12,7 @@ assert.equal(new URL(base).hostname, "127.0.0.1");
 const images = [],
   checks = [];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const progress = process.env.CHECK_UPLOAD_PROGRESS === "1";
 
 async function scenario(browser, width) {
   const contexts = [];
@@ -61,11 +62,12 @@ async function scenario(browser, width) {
   let disconnect = true,
     creates = 0;
   await student.setRequestInterception(true);
-  student.on("request", (req) => {
+  student.on("request", async (req) => {
     if (req.method() === "POST" && req.url().endsWith("/work-orders"))
       creates++;
     if (disconnect && req.url().endsWith("/attachments")) {
       disconnect = false;
+      if (progress) await sleep(650);
       return req.abort("internetdisconnected");
     }
     return req.continue();
@@ -88,6 +90,10 @@ async function scenario(browser, width) {
       b.click();
     });
   await twice(student);
+  if (progress)
+    await student.waitForSelector("#create .upload-status progress", {
+      visible: true,
+    });
   const id = (await (await created).json()).id;
   await student.waitForSelector("#photo-form");
   assert.match(
@@ -113,11 +119,27 @@ async function scenario(browser, width) {
     await (await p.$("#photo-form input")).uploadFile(photo);
     const response = p.waitForResponse((r) => r.url().endsWith(url));
     await twice(p);
+    if (progress) {
+      await p.waitForSelector("#photo-form .upload-status progress", {
+        visible: true,
+      });
+      if (selector)
+        assert.ok(
+          await p.$("#complete button:disabled, #confirm button:disabled"),
+        );
+    }
     if (selector) await p.type(selector, "keep this draft");
     const res = await response;
     assert.equal(res.status(), 201);
     images.push({ order: id, key: (await res.json()).id });
     await loaded(p, n);
+    if (progress) {
+      assert.equal(await p.$(".upload-status"), null);
+      assert.equal(
+        await p.$("#complete button:disabled, #confirm button:disabled"),
+        null,
+      );
+    }
     assert.equal(count, 1);
     counts.push(count);
     if (selector)
@@ -155,6 +177,7 @@ async function scenario(browser, width) {
     repairDraft,
     confirmDraft,
     offlineRetry: true,
+    progress,
     complete: true,
   });
   for (const c of contexts) await c.close();

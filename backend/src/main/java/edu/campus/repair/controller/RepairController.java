@@ -1,17 +1,16 @@
 package edu.campus.repair.controller;
 
+import edu.campus.repair.manage.ImageManage;
 import edu.campus.repair.manage.RepairManage;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
-import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.*;
 import java.time.Instant;
 import java.util.*;
-import javax.imageio.ImageIO;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
@@ -37,11 +36,11 @@ public class RepairController {
 
   private final RepairManage manage;
 
-  @Value("${app.upload-dir}")
-  String uploadDir;
+  private final ImageManage images;
 
-  public RepairController(RepairManage manage) {
+  public RepairController(RepairManage manage, ImageManage images) {
     this.manage = manage;
+    this.images = images;
   }
 
   public record Login(
@@ -252,52 +251,18 @@ public class RepairController {
       @PathVariable long id, @RequestParam MultipartFile file, HttpServletRequest r)
       throws IOException {
     csrf(r);
-    var a = actor(r);
-    manage.accessible(id, a);
-    RepairManage.role(a, "USER", "WORKER");
-    if (file.isEmpty() || file.getSize() > 5 * 1024 * 1024)
-      throw RepairManage.fail(HttpStatus.BAD_REQUEST, "图片须为 5MB 以内的 PNG/JPEG");
-    // Inspect dimensions before decoding, then re-encode to avoid serving arbitrary uploaded bytes.
-    BufferedImage picture;
-    try (var stream = ImageIO.createImageInputStream(file.getInputStream())) {
-      var readers = ImageIO.getImageReaders(stream);
-      if (!readers.hasNext()) throw RepairManage.fail(HttpStatus.BAD_REQUEST, "图片格式无效");
-      var reader = readers.next();
-      try {
-        reader.setInput(stream);
-        String format = reader.getFormatName();
-        if (!Set.of("JPEG", "JPG", "PNG").contains(format.toUpperCase(Locale.ROOT))
-            || (long) reader.getWidth(0) * reader.getHeight(0) > 16000000)
-          throw RepairManage.fail(HttpStatus.BAD_REQUEST, "仅支持不超过 1600 万像素的 PNG/JPEG");
-        picture = reader.read(0);
-      } finally {
-        reader.dispose();
-      }
-    }
-    String key = UUID.randomUUID().toString();
-    Path dir = Path.of(uploadDir).toAbsolutePath().normalize();
-    Files.createDirectories(dir);
-    Path target = dir.resolve(key + ".png");
-    ImageIO.write(picture, "png", target.toFile());
-    try {
-      manage.attachment(id, a, key, "image/png");
-    } catch (RuntimeException e) {
-      Files.deleteIfExists(target);
-      throw e;
-    }
-    return Map.of("id", key);
+    return Map.of("id", images.upload(id, file, actor(r)));
   }
 
   @GetMapping("/attachments/{id}")
-  public ResponseEntity<byte[]> image(@PathVariable String id, HttpServletRequest r)
-      throws IOException {
-    manage.attachment(id, actor(r));
-    if (!id.matches("[a-f0-9-]{36}")) throw RepairManage.fail(HttpStatus.NOT_FOUND, "图片不存在");
+  public ResponseEntity<FileSystemResource> image(@PathVariable String id, HttpServletRequest r) {
+    Path path = images.find(id, actor(r));
+    boolean jpeg = path.toString().endsWith(".jpg");
     return ResponseEntity.ok()
         .header("Cache-Control", "private, no-store")
         .header("X-Content-Type-Options", "nosniff")
-        .contentType(MediaType.IMAGE_PNG)
-        .body(Files.readAllBytes(Path.of(uploadDir).resolve(id + ".png")));
+        .contentType(jpeg ? MediaType.IMAGE_JPEG : MediaType.IMAGE_PNG)
+        .body(new FileSystemResource(path));
   }
 
   @RestControllerAdvice

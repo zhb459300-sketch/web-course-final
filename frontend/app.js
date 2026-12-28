@@ -53,8 +53,7 @@ async function api(path, method = "GET", body) {
   const options = { method, credentials: "same-origin", headers: {} };
   if (method !== "GET") {
     options.headers["X-CSRF-Token"] = token;
-    if (body instanceof FormData) options.body = body;
-    else if (body !== undefined) {
+    if (body !== undefined) {
       options.headers["Content-Type"] = "application/json";
       options.body = JSON.stringify(body);
     }
@@ -76,6 +75,80 @@ async function api(path, method = "GET", body) {
     throw error;
   }
   return data;
+}
+function checkPhoto(file) {
+  if (!file?.size) throw new Error("请选择非空的 JPEG 或 PNG 图片");
+  if (file.size > 5 * 1024 * 1024)
+    throw new Error("图片超过 5 MB，请压缩后再上传");
+  if (
+    file.type &&
+    !["image/png", "image/jpeg", "image/jpg"].includes(file.type)
+  )
+    throw new Error("请先将图片转换为 JPEG 或 PNG 格式");
+}
+
+async function uploadPhoto(id, file, form) {
+  checkPhoto(file);
+  const data = new FormData();
+  data.append("file", file);
+  const status = document.createElement("div");
+  status.className = "upload-status";
+  status.setAttribute("role", "status");
+  const label = document.createElement("span");
+  label.textContent = "准备上传图片…";
+  const meter = document.createElement("progress");
+  meter.max = 100;
+  meter.setAttribute("aria-label", "图片上传进度");
+  status.append(label, meter);
+  form.append(status);
+  form.setAttribute("aria-busy", "true");
+  const actions =
+    form
+      .closest("#detail")
+      ?.querySelectorAll("#complete button:enabled, #confirm button:enabled") ||
+    [];
+  actions.forEach((button) => (button.disabled = true));
+  try {
+    return await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", `/api/v1/work-orders/${id}/attachments`);
+      xhr.setRequestHeader("X-CSRF-Token", token);
+      xhr.responseType = "json";
+      xhr.timeout = 90000;
+      xhr.upload.onprogress = (event) => {
+        if (!event.lengthComputable || !event.total) return;
+        meter.value = Math.floor((event.loaded / event.total) * 100);
+        label.textContent = `正在上传图片 · ${meter.value}%`;
+      };
+      xhr.upload.onload = () => {
+        meter.removeAttribute("value");
+        label.textContent = "图片已传输，正在处理…";
+      };
+      xhr.onload = () => {
+        if (xhr.status === 201 && xhr.response?.id)
+          return resolve(xhr.response);
+        if (xhr.status === 401) location.href = "/login/user";
+        reject(
+          new Error(
+            xhr.response?.message ||
+              (xhr.status === 413
+                ? "图片超过 5 MB，请压缩后再上传"
+                : "上传失败，请稍后重试"),
+          ),
+        );
+      };
+      xhr.onerror =
+        xhr.onabort =
+        xhr.ontimeout =
+          () =>
+            reject(new Error("连接中断或超时，请查看工单图片后再决定是否补传"));
+      xhr.send(data);
+    });
+  } finally {
+    actions.forEach((button) => (button.disabled = false));
+    form.removeAttribute("aria-busy");
+    status.remove();
+  }
 }
 function safe(handler) {
   return async (e) => {
@@ -334,6 +407,7 @@ function newOrder(building, room, previous) {
   document.querySelector("#create").onsubmit = safe(async (e) => {
     const f = new FormData(e.target);
     const photo = f.get("photo");
+    if (photo?.name) checkPhoto(photo);
     const result = await api("/work-orders", "POST", {
       title: f.get("title"),
       description: f.get("description"),
@@ -347,9 +421,7 @@ function newOrder(building, room, previous) {
     document.querySelector(".work-grid").hidden = false;
     if (photo?.size) {
       try {
-        const data = new FormData();
-        data.append("file", photo);
-        await api(`/work-orders/${result.id}/attachments`, "POST", data);
+        await uploadPhoto(result.id, photo, e.target);
       } catch (err) {
         toast("工单已创建，图片上传失败：" + err.message);
         m.close();
@@ -435,7 +507,7 @@ async function detail(id, reveal = false) {
     controls =
       '<form id="evaluate"><h3>服务评价</h3><select name="rating"><option value="5">5 星 · 非常满意</option><option value="4">4 星 · 满意</option><option value="3">3 星 · 一般</option><option value="2">2 星 · 待改进</option><option value="1">1 星 · 不满意</option></select><textarea name="note" required maxlength="1000" placeholder="说说你的感受"></textarea><button class="full">提交评价</button></form>';
   document.querySelector("#detail").innerHTML =
-    `<div class="order-meta"><span>工单 #${id}</span><span class="badge">${statuses[w.status]}</span></div><h2>${esc(w.title)}</h2><p class="description">${esc(w.description)}</p><dl><dt>设施位置</dt><dd>${w.building} 号楼 · ${locationLabel(w.room)} / ${esc(w.category)}</dd><dt>完成截止</dt><dd>${date(w.deadline_at)}${w.status === "PENDING_REVIEW" ? "（待审核）" : ""}</dd><dt>预计维修</dt><dd>${w.duration_minutes} 分钟</dd><dt>提交时间</dt><dd>${date(w.created_at)}</dd></dl>${w.emergency ? '<div class="notice error">安全紧急工单，请后勤同步人工协调。</div>' : ""}<div class="photos">${w.attachments.map((a) => `<a href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener"><img alt="工单现场图片" src="/api/v1/attachments/${a.id}"></a>`).join("")}</div>${canUpload ? '<form id="photo-form"><label>补充现场 / 维修图片</label><input name="file" type="file" required accept="image/png,image/jpeg"><button class="secondary small" style="margin-top:8px">上传图片</button></form>' : ""}${controls ? "<section>" + controls + "</section>" : ""}<section><h3>处理时间线</h3>${w.events.map((e) => `<div class="event"><b>${actions[e.action] || esc(e.action)} · ${esc(e.actor_name)}</b><p>${esc(e.note)}</p><time>${date(e.created_at)}</time></div>`).join("")}</section>`;
+    `<div class="order-meta"><span>工单 #${id}</span><span class="badge">${statuses[w.status]}</span></div><h2>${esc(w.title)}</h2><p class="description">${esc(w.description)}</p><dl><dt>设施位置</dt><dd>${w.building} 号楼 · ${locationLabel(w.room)} / ${esc(w.category)}</dd><dt>完成截止</dt><dd>${date(w.deadline_at)}${w.status === "PENDING_REVIEW" ? "（待审核）" : ""}</dd><dt>预计维修</dt><dd>${w.duration_minutes} 分钟</dd><dt>提交时间</dt><dd>${date(w.created_at)}</dd></dl>${w.emergency ? '<div class="notice error">安全紧急工单，请后勤同步人工协调。</div>' : ""}<div class="photos">${w.attachments.map((a) => `<a href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener"><img alt="工单现场图片" loading="lazy" decoding="async" src="/api/v1/attachments/${a.id}"></a>`).join("")}</div>${canUpload ? '<form id="photo-form"><label>补充现场 / 维修图片（PNG/JPEG，最大 5 MB）</label><input name="file" type="file" required accept="image/png,image/jpeg"><button class="secondary small" style="margin-top:8px">上传图片</button></form>' : ""}${controls ? "<section>" + controls + "</section>" : ""}<section><h3>处理时间线</h3>${w.events.map((e) => `<div class="event"><b>${actions[e.action] || esc(e.action)} · ${esc(e.actor_name)}</b><p>${esc(e.note)}</p><time>${date(e.created_at)}</time></div>`).join("")}</section>`;
   if (reveal)
     document.querySelector("#detail").scrollIntoView({ block: "nearest" });
   document
@@ -494,13 +566,23 @@ async function detail(id, reveal = false) {
   const pf = document.querySelector("#photo-form");
   if (pf)
     pf.onsubmit = safe(async (e) => {
-      await api(
-        `/work-orders/${id}/attachments`,
-        "POST",
-        new FormData(e.target),
-      );
+      const input = pf.elements.namedItem("file");
+      const file = input.files[0];
+      if (pf.hasAttribute("aria-busy")) return;
+      const uploaded = await uploadPhoto(id, file, pf);
       toast("图片已上传");
-      if (selected === id) await detail(id);
+      // Keep notes, focus and any newly chosen file intact while a photo is in flight.
+      if (selected !== id || !pf.isConnected) return;
+      const link = document.createElement("a");
+      link.href = "/api/v1/attachments/" + encodeURIComponent(uploaded.id);
+      link.target = "_blank";
+      link.rel = "noopener";
+      const image = document.createElement("img");
+      image.src = link.href;
+      image.alt = "工单现场图片";
+      link.append(image);
+      panel.querySelector(".photos").append(link);
+      if (input.files[0] === file) pf.reset();
     });
 }
 function localTime(d) {

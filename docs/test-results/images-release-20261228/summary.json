@@ -1,0 +1,535 @@
+{
+  "runs": [
+    {
+      "sha256": "f754815c1adb7861782c14ffa07e373fa0c869d0ad4d890bb5c09ac5c3d6ab4b",
+      "samples": {
+        "heapMiB": {
+          "n": 16,
+          "p50": 27.5,
+          "p95": 48.6,
+          "max": 48.6
+        },
+        "rssMiB": {
+          "n": 16,
+          "p50": 205,
+          "p95": 214,
+          "max": 214
+        },
+        "cpuPctOfTwoCores": {
+          "n": 16,
+          "p50": 5.65,
+          "p95": 49.25,
+          "max": 49.25
+        },
+        "pagefileGrowthMiB": 12,
+        "minAvailableMiB": 2526,
+        "statisticsMs": {
+          "n": 16,
+          "p50": 16.0,
+          "p95": 63.0,
+          "max": 63.0
+        },
+        "statisticsHTTP": {
+          "200": 16
+        },
+        "gcSecondsLast": 0.093,
+        "fullGCLast": 0
+      },
+      "cases": {
+        "16MP": [
+          201,
+          [
+            2000,
+            2000
+          ]
+        ],
+        "over16MP": [
+          400,
+          null
+        ],
+        "portrait": [
+          201,
+          [
+            180,
+            320
+          ]
+        ],
+        "gif": [
+          400,
+          null
+        ],
+        "heic": [
+          400,
+          null
+        ],
+        "empty": [
+          400,
+          null
+        ],
+        "unreadable": [
+          400,
+          null
+        ],
+        "interrupted-png": [
+          400,
+          null
+        ],
+        "5MiB": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "over5MiB": [
+          413,
+          null
+        ]
+      },
+      "workflow": {
+        "sec": 7.016,
+        "archived": 2
+      },
+      "audit": {
+        "sec": 16.734,
+        "files": 13,
+        "rows": 13,
+        "missing": 0,
+        "extra": 0,
+        "wrong": 0,
+        "accepted": 13,
+        "bytes": 2929045
+      },
+      "restore": {
+        "sec": 17.469,
+        "verified": 13
+      },
+      "pictures": {
+        "building": {
+          "ms": {
+            "n": 1,
+            "p50": 141.0,
+            "p95": 141.0,
+            "max": 141.0
+          },
+          "status": {
+            "201": 1
+          },
+          "inputBytes": 414480,
+          "outputBytes": 164783
+        }
+      },
+      "serialDecoded": 0,
+      "browser": [
+        {
+          "width": 1366,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": true,
+          "confirmDraft": true,
+          "offlineRetry": true,
+          "progress": true,
+          "complete": true
+        },
+        {
+          "width": 390,
+          "creates": 1,
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "repairDraft": true,
+          "confirmDraft": true,
+          "offlineRetry": true,
+          "progress": true,
+          "complete": true
+        }
+      ],
+      "batches": 0
+    },
+    {
+      "sha256": "f754815c1adb7861782c14ffa07e373fa0c869d0ad4d890bb5c09ac5c3d6ab4b",
+      "samples": {
+        "heapMiB": {
+          "n": 117,
+          "p50": 73.5,
+          "p95": 127.1,
+          "max": 130.1
+        },
+        "rssMiB": {
+          "n": 117,
+          "p50": 299,
+          "p95": 336,
+          "max": 358
+        },
+        "cpuPctOfTwoCores": {
+          "n": 117,
+          "p50": 47.65,
+          "p95": 104.6,
+          "max": 122.25
+        },
+        "pagefileGrowthMiB": 39,
+        "minAvailableMiB": 2492,
+        "statisticsMs": {
+          "n": 117,
+          "p50": 15.0,
+          "p95": 16.0,
+          "max": 47.0
+        },
+        "statisticsHTTP": {
+          "200": 117
+        },
+        "gcSecondsLast": 0.234,
+        "fullGCLast": 0
+      },
+      "cases": {
+        "16MP": [
+          201,
+          [
+            2000,
+            2000
+          ]
+        ],
+        "over16MP": [
+          400,
+          null
+        ],
+        "portrait": [
+          201,
+          [
+            180,
+            320
+          ]
+        ],
+        "gif": [
+          400,
+          null
+        ],
+        "heic": [
+          400,
+          null
+        ],
+        "empty": [
+          400,
+          null
+        ],
+        "unreadable": [
+          400,
+          null
+        ],
+        "interrupted-png": [
+          400,
+          null
+        ],
+        "5MiB": [
+          201,
+          [
+            320,
+            180
+          ]
+        ],
+        "over5MiB": [
+          413,
+          null
+        ]
+      },
+      "workflow": {
+        "sec": 42.61,
+        "archived": 2
+      },
+      "loadStart": {
+        "sec": 42.625,
+        "skipped": 0
+      },
+      "loadEnd": {
+        "sec": 117.844,
+        "stop": []
+      },
+      "audit": {
+        "sec": 117.938,
+        "files": 377,
+        "rows": 377,
+        "missing": 0,
+        "extra": 0,
+        "wrong": 0,
+        "accepted": 377,
+        "bytes": 779432661
+      },
+      "restore": {
+        "sec": 129.938,
+        "verified": 377
+      },
+      "pictures": {
+        "jpg-0.0976562": {
+          "ms": {
+            "n": 10,
+            "p50": 47.0,
+            "p95": 109.0,
+            "max": 109.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 103456,
+          "outputBytes": 205759
+        },
+        "jpg-0.488281": {
+          "ms": {
+            "n": 10,
+            "p50": 93.0,
+            "p95": 109.0,
+            "max": 109.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 510854,
+          "outputBytes": 688079
+        },
+        "jpg-1": {
+          "ms": {
+            "n": 10,
+            "p50": 171.0,
+            "p95": 172.0,
+            "max": 172.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 1042550,
+          "outputBytes": 1488626
+        },
+        "jpg-2": {
+          "ms": {
+            "n": 10,
+            "p50": 281.0,
+            "p95": 312.0,
+            "max": 312.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 2108528,
+          "outputBytes": 2797098
+        },
+        "jpg-3": {
+          "ms": {
+            "n": 10,
+            "p50": 344.0,
+            "p95": 359.0,
+            "max": 359.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 3189015,
+          "outputBytes": 2031337
+        },
+        "jpg-4": {
+          "ms": {
+            "n": 10,
+            "p50": 391.0,
+            "p95": 407.0,
+            "max": 407.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 4218765,
+          "outputBytes": 2110597
+        },
+        "jpg-4.9": {
+          "ms": {
+            "n": 10,
+            "p50": 485.0,
+            "p95": 516.0,
+            "max": 516.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 5125451,
+          "outputBytes": 2741678
+        },
+        "png-1": {
+          "ms": {
+            "n": 10,
+            "p50": 187.0,
+            "p95": 203.0,
+            "max": 203.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 1052581,
+          "outputBytes": 1052317
+        },
+        "png-3": {
+          "ms": {
+            "n": 10,
+            "p50": 453.0,
+            "p95": 484.0,
+            "max": 484.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 3154365,
+          "outputBytes": 3152729
+        },
+        "png-4.9": {
+          "ms": {
+            "n": 10,
+            "p50": 719.0,
+            "p95": 735.0,
+            "max": 735.0
+          },
+          "status": {
+            "201": 10
+          },
+          "inputBytes": 5155344,
+          "outputBytes": 5150828
+        },
+        "building": {
+          "ms": {
+            "n": 1,
+            "p50": 140.0,
+            "p95": 140.0,
+            "max": 140.0
+          },
+          "status": {
+            "201": 1
+          },
+          "inputBytes": 414480,
+          "outputBytes": 164783
+        }
+      },
+      "serialDecoded": 100,
+      "batches": 27
+    }
+  ],
+  "load": {
+    "5/jpg-1": {
+      "ms": {
+        "n": 15,
+        "p50": 328.0,
+        "p95": 485.0,
+        "max": 485.0
+      },
+      "status": {
+        "201": 15
+      },
+      "inputBytes": 1042550,
+      "outputBytes": 1488626
+    },
+    "5/jpg-3": {
+      "ms": {
+        "n": 15,
+        "p50": 687.0,
+        "p95": 1063.0,
+        "max": 1063.0
+      },
+      "status": {
+        "201": 15
+      },
+      "inputBytes": 3189015,
+      "outputBytes": 2031337
+    },
+    "5/jpg-4.9": {
+      "ms": {
+        "n": 15,
+        "p50": 984.0,
+        "p95": 1469.0,
+        "max": 1469.0
+      },
+      "status": {
+        "201": 15
+      },
+      "inputBytes": 5125451,
+      "outputBytes": 2741678
+    },
+    "10/jpg-1": {
+      "ms": {
+        "n": 30,
+        "p50": 500.0,
+        "p95": 828.0,
+        "max": 828.0
+      },
+      "status": {
+        "201": 30
+      },
+      "inputBytes": 1042550,
+      "outputBytes": 1488626
+    },
+    "10/jpg-3": {
+      "ms": {
+        "n": 30,
+        "p50": 1031.0,
+        "p95": 1750.0,
+        "max": 1781.0
+      },
+      "status": {
+        "201": 30
+      },
+      "inputBytes": 3189015,
+      "outputBytes": 2031337
+    },
+    "10/jpg-4.9": {
+      "ms": {
+        "n": 30,
+        "p50": 1485.0,
+        "p95": 2438.0,
+        "max": 2438.0
+      },
+      "status": {
+        "201": 30
+      },
+      "inputBytes": 5125451,
+      "outputBytes": 2741678
+    },
+    "15/jpg-1": {
+      "ms": {
+        "n": 45,
+        "p50": 656.0,
+        "p95": 1203.0,
+        "max": 1250.0
+      },
+      "status": {
+        "201": 45
+      },
+      "inputBytes": 1042550,
+      "outputBytes": 1488626
+    },
+    "15/jpg-3": {
+      "ms": {
+        "n": 45,
+        "p50": 1422.0,
+        "p95": 2625.0,
+        "max": 2750.0
+      },
+      "status": {
+        "201": 45
+      },
+      "inputBytes": 3189015,
+      "outputBytes": 2031337
+    },
+    "15/jpg-4.9": {
+      "ms": {
+        "n": 45,
+        "p50": 2047.0,
+        "p95": 3859.0,
+        "max": 3969.0
+      },
+      "status": {
+        "201": 45
+      },
+      "inputBytes": 5125451,
+      "outputBytes": 2741678
+    }
+  }
+}
